@@ -1,0 +1,26 @@
+Chloe Brandt
+Synthetic sample resume - fictional person
+chloe.brandt@example.com
+
+Summary
+Data analyst moving into backend engineering. Comfortable with Python and SQL; no professional experience with Kubernetes yet, but completed a container course.
+
+Experience
+Senior Data Analyst - Alpine Insurance (fictional)
+Feb 2019 - Present
+- Built Python data pipelines with Pandas and Airflow that load into PostgreSQL
+- Wrote a Flask service exposing model scores to the underwriting team
+- Presented findings to executive stakeholders every quarter
+
+Data Analyst - Margie's Travel (fictional)
+Sep 2016 - Jan 2019
+- SQL reporting and Tableau dashboards
+
+Projects
+- Personal project: deployed a Docker Compose stack for a budgeting app
+
+Skills
+Python, Pandas, SQL, PostgreSQL, Airflow, Tableau, Docker
+
+Education
+M.Sc. in Statistics, Northbridge University (fictional)

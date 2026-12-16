@@ -1,0 +1,24 @@
+Fatima Haddad
+Synthetic sample resume - fictional person
+fatima.haddad@example.com
+
+Summary
+Backend engineer who has run freelance projects alongside a full-time role.
+
+Experience
+Backend Engineer | Adventure Works (fictional)
+Jan 2022 - Present
+- Python and FastAPI services for booking; PostgreSQL with read replicas
+- Designed the public REST API and its OpenAPI documentation
+- Deployed services with Docker to AWS Lambda and ECS
+
+Freelance Python Developer | Self-employed
+Jun 2021 - Dec 2023
+- Built Django sites and REST APIs for small businesses
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Docker, AWS, REST APIs
+Currently learning Kubernetes.
+
+Education
+B.Sc. in Computer Science, Harbor State University (fictional)

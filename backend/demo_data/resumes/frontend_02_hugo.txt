@@ -1,0 +1,19 @@
+Hugo Silva
+Synthetic sample resume - fictional person
+hugo.silva@example.com
+
+Summary
+Web developer with Vue experience who has started using React.
+
+Experience
+Web Developer | Relecloud (fictional)
+May 2020 - Present
+- Built single-page apps in Vue and JavaScript
+- Migrated one dashboard to React in 2024
+- Wrote end-to-end tests with Cypress
+
+Skills
+Vue, JavaScript, React, HTML, CSS, Sass, Cypress
+
+Education
+Diploma in Web Development, Bayview Polytechnic (fictional)

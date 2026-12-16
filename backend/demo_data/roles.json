@@ -1,0 +1,28 @@
+{
+  "_notice": "SYNTHETIC DEMO DATA. All roles, companies, people, emails and resumes are fictional and were written for this project. Any resemblance to real people is coincidental.",
+  "roles": [
+    {
+      "key": "backend",
+      "title": "Senior Backend Engineer (Synthetic)",
+      "description": "Senior Backend Engineer - Northwind Labs (fictional company)\n\nAbout the role\nYou will design and run the APIs behind our logistics platform.\n\nResponsibilities\n- Design, build and operate backend services\n- Review code and mentor engineers\n- Improve reliability and observability\n\nRequirements\n- 4+ years of professional experience with Python\n- Experience with PostgreSQL or MySQL\n- Docker and Kubernetes in production\n- Experience designing REST APIs\n- Bachelor's degree in Computer Science or equivalent experience\n\nNice to have\n- Experience with Kafka\n- AWS experience\n- Excellent communication skills\n\nBenefits\n- Remote-friendly, learning budget",
+      "resumes": [
+        {"file": "backend_01_ava.txt", "format": "pdf"},
+        {"file": "backend_02_ben.txt", "format": "docx"},
+        {"file": "backend_03_chloe.txt", "format": "pdf"},
+        {"file": "backend_04_dev.txt", "format": "docx"},
+        {"file": "backend_05_eli.txt", "format": "pdf"},
+        {"file": "backend_06_fatima.txt", "format": "docx"}
+      ]
+    },
+    {
+      "key": "frontend",
+      "title": "Frontend Engineer (Synthetic)",
+      "description": "Frontend Engineer - Contoso Health (fictional company)\n\nWhat you'll do\n- Build accessible patient-facing web apps\n- Work with designers on our component library\n\nWhat you'll need\n- 3+ years building web applications with React\n- TypeScript\n- Strong HTML and CSS skills, including accessibility\n- Experience with automated testing (Jest or Playwright)\n\nNice to have\n- Next.js\n- Figma\n- Digital native who thrives in a fast-paced environment",
+      "resumes": [
+        {"file": "frontend_01_gia.txt", "format": "pdf"},
+        {"file": "frontend_02_hugo.txt", "format": "docx"},
+        {"file": "frontend_03_iris.txt", "format": "pdf"}
+      ]
+    }
+  ]
+}

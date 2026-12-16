@@ -1,0 +1,23 @@
+Gia Lindqvist
+Synthetic sample resume - fictional person
+gia.lindqvist@example.com
+
+Summary
+Frontend engineer focused on accessible, well-tested interfaces.
+
+Experience
+Frontend Engineer | Woodgrove Bank (fictional)
+Apr 2021 - Present
+- Built the customer onboarding flow in React and TypeScript with Next.js
+- Led an accessibility remediation to WCAG 2.1 AA using semantic HTML and CSS
+- Wrote component tests with Jest and end-to-end tests with Playwright
+
+UI Developer | Fourth Coffee (fictional)
+Aug 2019 - Mar 2021
+- Built a React design system with Storybook and Figma tokens
+
+Skills
+React, TypeScript, Next.js, HTML, CSS, Jest, Playwright, Figma
+
+Education
+B.Sc. in Human-Computer Interaction, Westlake University (fictional)

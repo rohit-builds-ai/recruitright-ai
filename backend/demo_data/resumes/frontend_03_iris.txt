@@ -1,0 +1,19 @@
+Iris Mbeki
+Synthetic sample resume - fictional person
+iris.mbeki@example.com
+
+Summary
+Product designer who prototypes in code.
+
+Experience
+Product Designer | Trey Research (fictional)
+Jan 2020 - Present
+- Designed patient portal flows in Figma and ran usability tests
+- Built HTML and CSS prototypes for developer handoff
+- Partnered with engineers on accessible color and typography tokens
+
+Skills
+Figma, HTML, CSS, prototyping, user research
+
+Education
+B.A. in Interaction Design, Summit Arts College (fictional)

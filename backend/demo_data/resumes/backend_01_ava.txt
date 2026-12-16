@@ -1,0 +1,30 @@
+Ava Moreno
+Synthetic sample resume - fictional person
+ava.moreno@example.com
+
+Summary
+Backend engineer with a focus on reliable, well-tested Python services and pragmatic infrastructure.
+
+Experience
+Senior Backend Engineer | Fabrikam Freight (fictional)
+Mar 2021 - Present
+- Lead developer for the shipment tracking API, built with Python and FastAPI on PostgreSQL
+- Designed versioned REST APIs consumed by 40 internal and partner clients
+- Run services on Kubernetes (EKS) with Docker images built in GitHub Actions
+- Introduced Kafka consumers for event-driven status updates
+- Mentored four engineers and led design reviews
+
+Backend Engineer | Tailspin Retail (fictional)
+Jun 2017 - Feb 2021
+- Built order-processing services in Python and Django backed by PostgreSQL
+- Containerized legacy services with Docker and migrated them to AWS ECS
+- Added Prometheus metrics and Grafana dashboards for on-call
+
+Skills
+Python, FastAPI, Django, PostgreSQL, Redis, Docker, Kubernetes, AWS, Kafka, Terraform, Git
+
+Education
+B.Sc. in Computer Science, Lakeside University (fictional)
+
+Certifications
+AWS Certified Developer - Associate

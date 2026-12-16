@@ -1,0 +1,16 @@
+DEV PATEL
+Synthetic sample resume - fictional person | dev.patel@example.com
+
+Platform Engineer at Proseware Cloud (fictional) 2020 - 2024
+Built Go and Java microservices for billing. Owned the PostgreSQL schema and migrations.
+Operated 30+ services on Kubernetes; wrote Helm charts and Terraform modules.
+Docker-based local development environment for 60 engineers.
+
+Software Engineer at Litware Systems (fictional) 2017 - 2020
+Java Spring services and REST APIs for a payments product. On-call rotation.
+
+Career break 2024 - present: caring responsibilities; completed an online Python course.
+
+Tools: Go, Java, Spring Boot, PostgreSQL, Kubernetes, Docker, Terraform, Kafka, GCP
+
+BEng Software Engineering - Eastfield Institute (fictional)

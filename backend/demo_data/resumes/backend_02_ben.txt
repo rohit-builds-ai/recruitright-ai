@@ -1,0 +1,24 @@
+Ben Okafor
+Synthetic sample resume - fictional person
+ben.okafor@example.com
+
+Profile
+Software developer who enjoys building web backends and learning new tools quickly.
+
+Work Experience
+Software Developer, Wide World Importers (fictional)
+Jan 2024 - Present
+- Develop internal tools in Python and Flask with a MySQL database
+- Write unit tests with pytest and maintain CI pipelines in GitLab CI
+- Built a small REST API for warehouse scanners
+
+Junior Developer, Coho Media (fictional)
+Jul 2021 - Dec 2023
+- Maintained PHP and JavaScript websites
+- Automated reporting dashboards in JavaScript
+
+Skills
+Python, Flask, MySQL, JavaScript, PHP, Docker, Git, Linux
+
+Education
+Full-stack web development bootcamp certificate, City Code Academy (fictional)

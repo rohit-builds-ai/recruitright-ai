@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+# local data, uploads and databases (never commit candidate data)
+backend/data/
+*.db
+*.sqlite
+uploads/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
