@@ -217,7 +217,7 @@ export interface AuditEvent {
 }
 
 export interface ProviderStatus {
-  provider: "demo" | "anthropic";
+  provider: "demo" | "anthropic" | "openrouter" | "groq";
   model: string;
   is_demo: boolean;
   credentials: string;

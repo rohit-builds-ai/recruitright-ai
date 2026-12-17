@@ -3,6 +3,7 @@
 Usage (from repo root):
     cd backend && uv run python ../evals/run_eval.py                 # demo provider (default, free)
     cd backend && uv run python ../evals/run_eval.py --provider anthropic   # needs credentials; costs money
+    cd backend && uv run python ../evals/run_eval.py --provider groq --skip-agent        # or openrouter
 
 Measures, on the versioned synthetic dataset in evals/datasets/v1:
   1. Job-description criteria extraction (precision / recall)
@@ -37,7 +38,8 @@ os.environ["DATABASE_URL"] = f"sqlite:///{(_tmp / 'eval.db').as_posix()}"
 os.environ["UPLOAD_DIR"] = str(_tmp / "uploads")
 sys.path.insert(0, str(BACKEND))
 
-from app.domain import CriterionDraft  # noqa: E402
+from app.domain import CandidateProfile, CriterionDraft  # noqa: E402
+from app.providers.base import ProviderError  # noqa: E402
 from app.providers.demo import DemoProvider  # noqa: E402
 from app.services import rules  # noqa: E402
 from app.services.grounding import verify_quotes  # noqa: E402
@@ -55,15 +57,17 @@ def resume_text(ref: str) -> str:
     return (base / name).read_text(encoding="utf-8")
 
 
+ERRORS: list[str] = []
+
+
 def get_provider(name: str):  # type: ignore[no-untyped-def]
     if name == "demo":
         return DemoProvider()
-    from app.config import get_settings
+    from app.config import Settings
     from app.providers import get_provider as factory
 
-    settings = get_settings()
-    settings.llm_provider = "anthropic"  # type: ignore[assignment]
-    return factory(settings)
+    # Keys and models come from the environment / .env; only the provider is overridden here.
+    return factory(Settings(llm_provider=name))
 
 
 # ----------------------------------------------------------------- 1. JD extraction
@@ -74,7 +78,11 @@ def eval_jd(ds: dict[str, Any], provider) -> dict[str, Any]:  # type: ignore[no-
     matched_total = expected_total = extracted_total = 0
     details = []
     for item in ds["jd_extraction"]:
-        extracted = provider.extract_criteria(roles[item["role_key"]]["description"]).criteria
+        try:
+            extracted = provider.extract_criteria(roles[item["role_key"]]["description"]).criteria
+        except ProviderError as exc:
+            ERRORS.append(f"jd:{item['role_key']}: {exc}")
+            extracted = []
         used: set[int] = set()
         hits = 0
         for exp in item["expected"]:
@@ -87,9 +95,9 @@ def eval_jd(ds: dict[str, Any], provider) -> dict[str, Any]:  # type: ignore[no-
                     continue
                 if exp.get("min_years") and c.min_years != exp["min_years"]:
                     continue
-                if exp.get("flag") == "vague" and "Vague" not in (c.ambiguity_note or ""):
+                if exp.get("flag") == "vague" and "vague" not in (c.ambiguity_note or "").lower():
                     continue
-                if exp.get("flag") == "proxy" and "proxy" not in (c.ambiguity_note or ""):
+                if exp.get("flag") == "proxy" and "proxy" not in (c.ambiguity_note or "").lower():
                     continue
                 used.add(i)
                 hits += 1
@@ -117,7 +125,11 @@ def eval_profile(ds: dict[str, Any], provider, as_of: date) -> dict[str, Any]:  
     per_case = []
     for case in ds["cases"]:
         exp = case["profile"]
-        p = provider.extract_profile(resume_text(case["resume"]), as_of)
+        try:
+            p = provider.extract_profile(resume_text(case["resume"]), as_of)
+        except ProviderError as exc:
+            ERRORS.append(f"profile:{case['resume']}: {exc}")
+            p = CandidateProfile()
         got = {s.name for s in p.skills}
         want = set(exp["skills"])
         tp += len(got & want)
@@ -207,12 +219,19 @@ def eval_matching(ds: dict[str, Any], provider, as_of: date) -> dict[str, Any]: 
         text = resume_text(case["resume"])
         for cid, crit in _criteria(ds, case["set"]):
             started = time.perf_counter()
-            a = provider.assess_criterion(crit, text, as_of)
+            try:
+                a = provider.assess_criterion(crit, text, as_of)
+            except ProviderError as exc:
+                ERRORS.append(f"match:{case['resume']}:{cid}: {exc}")
+                a = None
             latencies.append((time.perf_counter() - started) * 1000)
-            spans, dropped = verify_quotes([q.quote for q in a.evidence], text)
-            quotes_total += len(a.evidence)
-            quotes_dropped += dropped
-            status = a.status if (a.status == "not_found" or spans) else "not_found"
+            if a is None:  # a failed call counts as a wrong answer, never silently skipped
+                spans, status = [], "error"
+            else:
+                spans, dropped = verify_quotes([q.quote for q in a.evidence], text)
+                quotes_total += len(a.evidence)
+                quotes_dropped += dropped
+                status = a.status if (a.status == "not_found" or spans) else "not_found"
             label = case["labels"][cid]
             want = case.get("evidence", {}).get(cid)
             hit = None
@@ -229,7 +248,7 @@ def eval_matching(ds: dict[str, Any], provider, as_of: date) -> dict[str, Any]: 
                     "system": status,
                     "baseline": rules.keyword_baseline(crit, text),
                     "evidence_hit": hit,
-                    "explanation": a.explanation,
+                    "explanation": a.explanation if a else "provider error",
                 }
             )
     result: dict[str, Any] = {}
@@ -359,20 +378,34 @@ def render_md(res: dict[str, Any]) -> str:
         f"- Total years within ±0.5y: **{res['profile']['years_within_0_5']}**; degree detection: "
         f"**{res['profile']['degree_detection']}**",
         "",
-        "## Agent workflow (end-to-end through the API)",
-        "",
     ]
-    a = res["agent"]
+    if "usage" in res:
+        u = res["usage"]
+        lines += [
+            f"- Model calls: {u['calls']}; tokens in/out: {u['input_tokens']} / {u['output_tokens']}; "
+            f"provider errors (scored as wrong): {res['provider_errors']['count']}",
+            "",
+        ]
+    lines += ["## Agent workflow (end-to-end through the API)", ""]
+    a = res.get("agent")
+    if a is None:
+        lines += ["Not run for this provider (`--skip-agent`).", ""]
+    lines += (
+        []
+        if a is None
+        else [
+            f"- Runs: {a['runs']}; task success rate: **{a['task_success_rate']}**; statuses: {a['status_counts']}",
+            f"- Average steps per task: {a['avg_steps']} (max {a['max_steps_observed']}); "
+            f"tool-call success rate: {a['tool_call_success_rate']}",
+            f"- Run latency p50 / p95: {a['run_latency_ms_p50']} / {a['run_latency_ms_p95']} ms ({a['note']})",
+            f"- Approval gate: {a['approval_gate']}; mock sends recorded: {a['mock_sends_recorded']}",
+            "- Cost per task: $0 (deterministic demo provider; no model calls)."
+            if res["provider"] == "demo"
+            else "- Cost: see token usage above.",
+            "",
+        ]
+    )
     lines += [
-        f"- Runs: {a['runs']}; task success rate: **{a['task_success_rate']}**; statuses: {a['status_counts']}",
-        f"- Average steps per task: {a['avg_steps']} (max {a['max_steps_observed']}); "
-        f"tool-call success rate: {a['tool_call_success_rate']}",
-        f"- Run latency p50 / p95: {a['run_latency_ms_p50']} / {a['run_latency_ms_p95']} ms ({a['note']})",
-        f"- Approval gate: {a['approval_gate']}; mock sends recorded: {a['mock_sends_recorded']}",
-        "- Cost per task: $0 (deterministic demo provider; no model calls)."
-        if res["provider"] == "demo"
-        else "- Cost: see token usage in run summaries.",
-        "",
         "## Matching errors (system vs label)",
         "",
         "| Resume | Criterion | Label | System | Baseline | Explanation |",
@@ -388,7 +421,7 @@ def render_md(res: dict[str, Any]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", choices=["demo", "anthropic"], default="demo")
+    parser.add_argument("--provider", choices=["demo", "anthropic", "openrouter", "groq"], default="demo")
     parser.add_argument("--skip-agent", action="store_true")
     args = parser.parse_args()
     ds = load()
@@ -405,6 +438,7 @@ def main() -> None:
     }
     if not args.skip_agent:
         res["agent"] = eval_agent(ds)
+    res["provider_errors"] = {"count": len(ERRORS), "examples": ERRORS[:10]}
     if args.provider != "demo":
         res["usage"] = {
             "input_tokens": provider.usage.input_tokens,
@@ -414,8 +448,7 @@ def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     suffix = "" if args.provider == "demo" else f"_{args.provider}"
     (RESULTS / f"latest{suffix}.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
-    if "agent" in res:
-        (RESULTS / f"latest{suffix}.md").write_text(render_md(res), encoding="utf-8")
+    (RESULTS / f"latest{suffix}.md").write_text(render_md(res), encoding="utf-8")
     s, b = res["matching"]["all"]["system"], res["matching"]["all"]["baseline"]
     print(
         f"matching accuracy: system={s['accuracy']} baseline={b['accuracy']} | "

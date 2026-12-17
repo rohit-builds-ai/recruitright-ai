@@ -25,7 +25,7 @@ Follow `docs/DEMO_SCRIPT.md`:
 - **Protected characteristics** are never used to rank or filter candidates.
 
 ## 4. How I know it works (45 s)
-- 91 backend tests (92% coverage) and 14 Playwright tests, including axe accessibility checks and a mobile
+- 102 backend tests (91% coverage) and 14 Playwright tests, including axe accessibility checks and a mobile
   layout test.
 - An evaluation against a keyword baseline, with a holdout split: accuracy 0.889 vs 0.756 (demo provider).
   The failure analysis is in `EVALUATION.md`.

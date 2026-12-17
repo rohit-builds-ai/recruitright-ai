@@ -16,7 +16,7 @@ Last updated: 2026-12-17
   editor; upload; candidate review with evidence quotes highlighted in the resume; profile; interview
   questions editor; email approval flow; run trace; approvals queue; activity log; settings. Loading, empty
   and error states, keyboard navigation, and mobile layout.
-- **Tests:** 91 backend tests (92% coverage) and 14 Playwright E2E, accessibility and mobile tests, all passing.
+- **Tests:** 102 backend tests (91% coverage) and 14 Playwright E2E, accessibility and mobile tests, all passing.
 - **Evaluation:** versioned synthetic dataset, keyword baseline, dev and holdout splits, failure analysis
   (`EVALUATION.md`).
 - **Ops:** Dockerfiles and `docker-compose.yml` (PostgreSQL 16). Built and run locally: all services healthy,
@@ -31,7 +31,7 @@ Last updated: 2026-12-17
 
 | Item | Why | Next step |
 |---|---|---|
-| Live Anthropic evaluation | Needs an API key (the owner will add it to `.env`) | Set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`, then run `cd backend && uv run python ../evals/run_eval.py --provider anthropic` and record the results in `EVALUATION.md` |
+| Live-model evaluation | Needs an API key in `.env` (Anthropic, OpenRouter or Groq) | Set the key, then run `cd backend && uv run python ../evals/run_eval.py --provider groq --skip-agent` (or `openrouter` / `anthropic`) and record the results in `EVALUATION.md` |
 | Hosted demo | Not deployed; no URL claimed | Optional: deploy the Docker images |
 | Demo video / GIF | Needs a screen recording | Follow `docs/DEMO_SCRIPT.md` |
 | Independent QA review | Same author wrote the code and tests | See `QA_FRAMEWORK_FINAL.md` |

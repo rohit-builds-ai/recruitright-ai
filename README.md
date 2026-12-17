@@ -48,9 +48,10 @@ python scripts/dev.py dev          # backend :8000 + frontend :3000
 Open http://localhost:3000, select **Load demo data**, open *Senior Backend Engineer (Synthetic)* and select
 **Analyse all**.
 
-**No-key path:** the defaults run the deterministic demo engine (`LLM_PROVIDER=mock`). To use Claude, copy
-`.env.example` to `.env` and set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`. The model defaults to
-`claude-opus-5-5`.
+**No-key path:** the defaults run the deterministic demo engine (`LLM_PROVIDER=mock`). To use a live model, copy
+`.env.example` to `.env` and set `LLM_PROVIDER` plus its key: `anthropic` (`ANTHROPIC_API_KEY`, default
+`claude-opus-5-5`), or `openrouter` / `groq` (`OPENROUTER_API_KEY` / `GROQ_API_KEY`, default model
+`openai/gpt-oss-120b`).
 
 ## Screenshots
 
@@ -113,7 +114,7 @@ labelling bias, and all 10 errors with root causes are in [EVALUATION.md](EVALUA
 
 ## Tests
 
-91 backend tests (92% coverage) and 14 Playwright tests: the full recruiter journey, the approval gate,
+102 backend tests (91% coverage) and 14 Playwright tests: the full recruiter journey, the approval gate,
 prompt injection, an axe WCAG 2.1 AA scan on 7 pages, and mobile layout. Commands and results are in
 [TESTING.md](TESTING.md).
 

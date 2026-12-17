@@ -10,7 +10,7 @@ Anthropic path.
 |---|---|---|
 | Lint + format (Python) | `cd backend && uv run ruff check app tests ../evals ../scripts && uv run ruff format --check app tests ../evals ../scripts` | pass |
 | Type check (Python) | `cd backend && uv run mypy app` | no issues, 37 files |
-| Unit + integration + API | `cd backend && uv run pytest -q --cov=app` | **91 passed**, coverage 92% |
+| Unit + integration + API | `cd backend && uv run pytest -q --cov=app` | **102 passed**, coverage 91% |
 | Lint + types (frontend) | `cd frontend && npm run lint && npm run typecheck` | pass |
 | Production build | `cd frontend && npm run build` | pass |
 | Evaluation suite | `cd backend && uv run python ../evals/run_eval.py` | see [EVALUATION.md](EVALUATION.md) |

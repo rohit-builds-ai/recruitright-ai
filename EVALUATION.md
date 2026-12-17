@@ -7,6 +7,7 @@ provider**. The full output is in [`evals/results/latest.md`](evals/results/late
 ```bash
 cd backend && uv run python ../evals/run_eval.py                        # demo provider, offline, about 10 s
 cd backend && uv run python ../evals/run_eval.py --provider anthropic   # live model (needs a key; costs money)
+cd backend && uv run python ../evals/run_eval.py --provider groq --skip-agent   # or openrouter
 ```
 
 ## Dataset card (`evals/datasets/v1`)

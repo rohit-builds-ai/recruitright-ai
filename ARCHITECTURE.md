@@ -148,13 +148,19 @@ Audit events keep only identifiers and non-sensitive details; keys such as `text
 
 ## Providers
 
-| | Demo (`LLM_PROVIDER=mock`, default) | Anthropic (`LLM_PROVIDER=anthropic`) |
-|---|---|---|
-| Model | none (rules engine `demo-rules-v1`) | `ANTHROPIC_MODEL`, default `claude-opus-5-5` |
-| Output | deterministic | structured outputs parsed into the same Pydantic types |
-| Grounding | same verifier | same verifier |
-| Cost | $0 | billed per token |
-| Status | tested (unit, integration, E2E, eval) | **Not evaluated yet** against the live API |
+| | Demo (`LLM_PROVIDER=mock`, default) | Anthropic (`anthropic`) | OpenRouter / Groq (`openrouter`, `groq`) |
+|---|---|---|---|
+| Model | none (rules engine `demo-rules-v1`) | `ANTHROPIC_MODEL`, default `claude-opus-5-5` | `OPENROUTER_MODEL` / `GROQ_MODEL`, default `openai/gpt-oss-120b` |
+| Output | deterministic | structured outputs parsed into the same Pydantic types | JSON mode, validated against the same Pydantic types, one repair retry |
+| Grounding | same verifier | same verifier | same verifier |
+| Cost | $0 | billed per token | billed per token (free tiers are rate-limited) |
+| Status | tested (unit, integration, E2E, eval) | **Not evaluated yet** against the live API | unit-tested against a mocked HTTP layer; live results in `EVALUATION.md` once run |
+
+All live providers share `StructuredLLMProvider` (`app/providers/structured.py`): the prompts, the
+profile schema and the quote-grounding of extracted profiles live there, so each provider only implements
+one `_parse` call. The OpenAI-compatible provider retries 429/5xx and network errors a bounded number of
+times with exponential backoff and jitter, honouring `Retry-After` (capped at 60 s). It never retries auth
+or bad-request errors.
 
 The Anthropic provider uses the beta Messages `parse` API with typed output and server-side refusal
 fallbacks. It maps auth, permission and bad-request errors to non-retryable errors, and treats refusals,

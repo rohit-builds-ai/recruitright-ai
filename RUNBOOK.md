@@ -16,6 +16,7 @@ All settings are environment variables; see `.env.example`. Blank values mean "u
 | Goal | Set |
 |---|---|
 | Use Claude instead of the demo engine | `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY=...` (or run `ant auth login`), then restart the backend |
+| Use OpenRouter or Groq | `LLM_PROVIDER=openrouter` + `OPENROUTER_API_KEY=...`, or `LLM_PROVIDER=groq` + `GROQ_API_KEY=...`; optionally `OPENROUTER_MODEL` / `GROQ_MODEL`. Restart the backend |
 | Require a token | `APP_ENV=development` (or `production`) and `API_TOKEN=<long random string>`; paste the token in **Settings** |
 | PostgreSQL locally | `DATABASE_URL=postgresql://user:pass@host:5432/db` |
 

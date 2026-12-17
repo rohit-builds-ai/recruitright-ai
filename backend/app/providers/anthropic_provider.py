@@ -10,80 +10,20 @@
 
 from __future__ import annotations
 
-import json
-from datetime import date
 from typing import TypeVar
 
 import anthropic
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel
 
-from app.domain import (
-    CandidateProfile,
-    CriteriaExtraction,
-    CriterionAssessment,
-    CriterionDraft,
-    EducationItem,
-    EmailContent,
-    ExperienceItem,
-    QuestionSet,
-    SimpleItem,
-    SkillItem,
-)
 from app.prompts import tasks
-from app.providers.base import AssessedCriterion, ProviderError, Usage
-from app.services.documents import split_sections
-from app.services.grounding import locate
+from app.providers.base import ProviderError, Usage
+from app.providers.structured import StructuredLLMProvider
 
 T = TypeVar("T", bound=BaseModel)
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
-class _S(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-
-class _LLMSkill(_S):
-    name: str
-    quote: str
-
-
-class _LLMExperience(_S):
-    title: str | None
-    organization: str | None
-    start: str | None
-    end: str | None
-    years: float | None
-    quote: str
-
-
-class _LLMEducation(_S):
-    degree: str | None
-    field: str | None
-    institution: str | None
-    quote: str
-
-
-class _LLMItem(_S):
-    text: str
-    quote: str
-
-
-class _LLMProfile(_S):
-    display_name: str | None
-    email: str | None
-    summary: str | None
-    skills: list[_LLMSkill] = Field(max_length=60)
-    experience: list[_LLMExperience] = Field(max_length=20)
-    education: list[_LLMEducation] = Field(max_length=10)
-    projects: list[_LLMItem] = Field(max_length=12)
-    certifications: list[_LLMItem] = Field(max_length=12)
-    total_years_experience: float | None
-    warnings: list[str] = Field(max_length=12)
-
-
-class AnthropicProvider:
-    is_demo = False
-
+class AnthropicProvider(StructuredLLMProvider):
     def __init__(self, model: str, api_key: str | None, timeout: float) -> None:
         self.model = model
         self.name = f"anthropic:{model}"
@@ -133,85 +73,3 @@ class AnthropicProvider:
         if parsed is None:
             raise ProviderError("Model returned output that did not match the schema.")
         return parsed
-
-    # ------------------------------------------------------------------ tasks
-    def extract_criteria(self, job_description: str) -> CriteriaExtraction:
-        return self._parse(tasks.EXTRACT_CRITERIA.format(job_description=job_description), CriteriaExtraction)
-
-    def extract_profile(self, resume_text: str, as_of: date) -> CandidateProfile:
-        raw = self._parse(tasks.EXTRACT_PROFILE.format(resume=resume_text, as_of=as_of.isoformat()), _LLMProfile)
-        sections = split_sections(resume_text)
-        warnings = list(raw.warnings)
-        dropped = 0
-
-        def span(q: str):  # type: ignore[no-untyped-def]
-            nonlocal dropped
-            s = locate(q, resume_text, sections)
-            if s is None:
-                dropped += 1
-            return s
-
-        profile = CandidateProfile(
-            display_name=raw.display_name,
-            email=raw.email if raw.email and raw.email in resume_text else None,
-            summary=raw.summary,
-            skills=[SkillItem(name=s.name, source=sp) for s in raw.skills if (sp := span(s.quote))],
-            experience=[
-                ExperienceItem(
-                    title=e.title,
-                    organization=e.organization,
-                    start=e.start,
-                    end=e.end,
-                    years=e.years,
-                    source=span(e.quote),
-                )
-                for e in raw.experience
-            ],
-            education=[
-                EducationItem(degree=e.degree, field=e.field, institution=e.institution, source=span(e.quote))
-                for e in raw.education
-            ],
-            projects=[SimpleItem(text=p.text, source=sp) for p in raw.projects if (sp := span(p.quote))],
-            certifications=[SimpleItem(text=c.text, source=sp) for c in raw.certifications if (sp := span(c.quote))],
-            total_years_experience=raw.total_years_experience,
-            warnings=warnings,
-        )
-        if dropped:
-            profile.warnings.append(
-                f"{dropped} extracted item(s) were removed because their quote was not found in the resume."
-            )
-        return profile
-
-    def assess_criterion(self, criterion: CriterionDraft, resume_text: str, as_of: date) -> CriterionAssessment:
-        prompt = tasks.ASSESS.format(
-            criterion=criterion.text,
-            kind=criterion.kind,
-            category=criterion.category,
-            keywords=", ".join(criterion.keywords) or "none",
-            match_mode=criterion.match_mode,
-            min_years=criterion.min_years if criterion.min_years is not None else "none",
-            as_of=as_of.isoformat(),
-            resume=resume_text,
-        )
-        return self._parse(prompt, CriterionAssessment, max_tokens=4000)
-
-    def generate_questions(
-        self, role_title: str, assessed: list[AssessedCriterion], profile: CandidateProfile
-    ) -> QuestionSet:
-        lines = [
-            f"{a.index}: {a.criterion.kind} | {a.criterion.text} | {a.status} | {a.explanation} | "
-            f"{json.dumps(a.quotes[:2])}"
-            for a in assessed
-        ]
-        return self._parse(tasks.QUESTIONS.format(role_title=role_title, assessed="\n".join(lines)), QuestionSet)
-
-    def draft_email(
-        self, role_title: str, candidate_name: str | None, assessed: list[AssessedCriterion]
-    ) -> EmailContent:
-        topics = [a.criterion.text for a in assessed if a.criterion.kind == "must" and a.status != "supported"][:3]
-        first = candidate_name.split()[0] if candidate_name else "there"
-        return self._parse(
-            tasks.EMAIL.format(role_title=role_title, first_name=first, topics="; ".join(topics) or "none"),
-            EmailContent,
-            max_tokens=2000,
-        )

@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api, errorMessage, getToken, setToken } from "@/lib/api";
 
+const PROVIDER_NAME: Record<string, string> = { anthropic: "Anthropic", openrouter: "OpenRouter", groq: "Groq" };
+
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[14rem_1fr]">
@@ -90,7 +92,7 @@ export function SettingsView() {
             }
           >
             <dl className="divide-y">
-              <Row label="Provider">{q.data.provider.is_demo ? "Deterministic rules engine (no model calls)" : "Anthropic"}</Row>
+              <Row label="Provider">{q.data.provider.is_demo ? "Deterministic rules engine (no model calls)" : PROVIDER_NAME[q.data.provider.provider] ?? q.data.provider.provider}</Row>
               <Row label="Model / engine">
                 <code className="text-xs">{q.data.provider.model}</code>
               </Row>
@@ -102,8 +104,8 @@ export function SettingsView() {
             </dl>
             {q.data.provider.is_demo && (
               <p className="mt-3 text-xs text-muted-foreground">
-                To use Claude, set <code>LLM_PROVIDER=anthropic</code> and <code>ANTHROPIC_API_KEY</code> in the backend
-                environment and restart. Demo output is deterministic and clearly labelled.
+                To use a live model, set <code>LLM_PROVIDER</code> to <code>anthropic</code>, <code>openrouter</code>{" "}
+                or <code>groq</code>, plus the matching API key, in the backend environment and restart. Demo output is deterministic and clearly labelled.
               </p>
             )}
           </Section>
