@@ -139,7 +139,8 @@ python scripts/dev.py e2e        # browser tests (stack running)
 
 [Product brief](docs/PRODUCT_BRIEF.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) ·
 [Evaluation](EVALUATION.md) · [Testing](TESTING.md) · [Runbook](RUNBOOK.md) · [Demo script](docs/DEMO_SCRIPT.md) ·
-[Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Design research](DESIGN_INSPIRATION.md)
+[Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Design research](DESIGN_INSPIRATION.md) ·
+[Release notes](RELEASE_NOTES.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md)
 
 ## License
 
