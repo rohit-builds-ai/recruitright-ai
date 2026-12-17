@@ -118,9 +118,10 @@ labelling bias, and all 10 errors with root causes are in [EVALUATION.md](EVALUA
 
 ## Tests
 
-102 backend tests (91% coverage) and 14 Playwright tests: the full recruiter journey, the approval gate,
-prompt injection, an axe WCAG 2.1 AA scan on 7 pages, and mobile layout. Commands and results are in
-[TESTING.md](TESTING.md).
+102 backend tests (92% coverage) and 15 Playwright tests: the full recruiter journey, the approval gate,
+prompt injection, an axe WCAG 2.1 AA scan on 7 pages, CSP, and mobile layout. Commands and results are in
+[TESTING.md](TESTING.md). A QA pass with 34 black-box probes against the Docker stack found and fixed two
+defects; see [qa/QA_REPORT.md](qa/QA_REPORT.md). The same agent that built the app ran that pass.
 
 ```bash
 python scripts/dev.py check      # lint, types, tests, frontend build
@@ -147,7 +148,7 @@ python scripts/dev.py e2e        # browser tests (stack running)
 [Product brief](docs/PRODUCT_BRIEF.md) · [Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) ·
 [Evaluation](EVALUATION.md) · [Testing](TESTING.md) · [Runbook](RUNBOOK.md) · [Demo script](docs/DEMO_SCRIPT.md) ·
 [Status](STATUS.md) · [Roadmap](ROADMAP.md) · [Design research](DESIGN_INSPIRATION.md) ·
-[Release notes](RELEASE_NOTES.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md)
+[Release notes](RELEASE_NOTES.md) · [Interview walkthrough](docs/INTERVIEW_WALKTHROUGH.md) · [QA report](qa/QA_REPORT.md)
 
 ## License
 

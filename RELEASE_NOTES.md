@@ -28,6 +28,13 @@ First complete release. It runs fully offline in demo mode with synthetic data.
 The approval gate held in 12 of 12 adversarial cases. Live-model results: *Not evaluated yet*. See
 `EVALUATION.md`.
 
+### Since the first draft of these notes
+- OpenRouter and Groq providers (OpenAI-compatible), unit-tested against a mocked HTTP layer. Live results:
+  *Not evaluated yet*.
+- QA pass (`qa/QA_REPORT.md`): the workflow no longer changes a candidate's stage (QA-001), and the frontend
+  now sends a Content-Security-Policy header (QA-002).
+- A real 51-second demo recording is in `docs/demo/`.
+
 ### Known limitations
 - No OCR, so scanned resumes are rejected.
 - Matching is rule-based in demo mode, so paraphrased skills can be missed (see the failure analysis in

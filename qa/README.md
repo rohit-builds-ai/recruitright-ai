@@ -1,0 +1,13 @@
+# QA
+
+This folder records the QA pass that `QA_FRAMEWORK_FINAL.md` requires.
+
+- **`QA_REPORT.md`:** the final report, using the framework's section 15 template. It is the only report:
+  section 14 of the framework lists one file per area, but at this project's size those areas are sections
+  of this one report.
+- **`BUG_REPORTS.md`:** the defect log, using the framework's section 12.2 fields.
+- **`probes/blackbox_probes.py`:** black-box checks against a running stack.
+- **`evidence/`:** raw logs and probe output, all produced at commit `fa8b19a`.
+
+The pass was **not independent**: the agent that built the product also ran it. See the note at the top of
+`QA_REPORT.md`. The release decision belongs to the project owner (section 20 of the report).

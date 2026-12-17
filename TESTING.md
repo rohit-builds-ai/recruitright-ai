@@ -10,11 +10,11 @@ Anthropic path.
 |---|---|---|
 | Lint + format (Python) | `cd backend && uv run ruff check app tests ../evals ../scripts && uv run ruff format --check app tests ../evals ../scripts` | pass |
 | Type check (Python) | `cd backend && uv run mypy app` | no issues, 37 files |
-| Unit + integration + API | `cd backend && uv run pytest -q --cov=app` | **102 passed**, coverage 91% |
+| Unit + integration + API | `cd backend && uv run pytest -q --cov=app` | **102 passed**, coverage 92% |
 | Lint + types (frontend) | `cd frontend && npm run lint && npm run typecheck` | pass |
 | Production build | `cd frontend && npm run build` | pass |
 | Evaluation suite | `cd backend && uv run python ../evals/run_eval.py` | see [EVALUATION.md](EVALUATION.md) |
-| E2E + accessibility + mobile | `cd frontend && npx playwright test` (stack running) | **14 passed**, against both the dev servers and the Docker stack (PostgreSQL) |
+| E2E + accessibility + mobile | `cd frontend && npx playwright test` (stack running) | **15 passed** against the Docker stack (PostgreSQL) at `fa8b19a`; log in `qa/evidence/test-logs/e2e.log` |
 | Security | `python scripts/dev.py security` | bandit 0 issues, pip-audit clean, npm audit 0 |
 | Docker | `docker compose build && docker compose up -d` | images built; all three services healthy |
 
@@ -38,7 +38,7 @@ One-liners: `python scripts/dev.py check | eval | e2e | security` (or `make chec
   change revokes it, duplicate send is a no-op, sent drafts are locked, auth outside demo, startup config
   validation, rate limit, purge and delete, audit without PII, log redaction, security headers.
 
-**Frontend (`frontend/e2e/`, 14 tests, Playwright + axe-core)**
+**Frontend (`frontend/e2e/`, 15 tests, Playwright + axe-core)**
 - Recruiter journey: create role, extract criteria (proxy flag visible), upload PDF, analyse, click a quote
   (span highlighted), approve, confirm mock send (receipt shown), run trace.
 - Editing an approved draft revokes approval and hides Send.
@@ -46,7 +46,12 @@ One-liners: `python scripts/dev.py check | eval | e2e | security` (or `make chec
 - An unsupported file is rejected per file with a message; form validation states.
 - axe WCAG 2.1 A/AA scan with **no serious or critical violations** on 7 pages; keyboard skip link and
   navigation.
+- Core pages load with the Content-Security-Policy header and no CSP violations (QA-002).
 - Mobile (Pixel 7 profile): no horizontal overflow on 5 core screens; the navigation sheet opens.
+
+**Black-box probes (`qa/probes/blackbox_probes.py`, 34 checks)** run against a live stack: upload edge
+cases, the approval gate, CORS, rate limits, and leaks of personal data in traces and logs. Results:
+`qa/evidence/api/probes.json`; report: `qa/QA_REPORT.md`.
 
 Running E2E locally with an installed Chrome instead of a Playwright download: `PW_CHANNEL=chrome npx playwright test`.
 

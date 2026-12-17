@@ -6,6 +6,7 @@ The application is implemented. Start with `README.md`. This file maps the repos
 |---|---|
 | `backend/` | FastAPI app, LangGraph workflow, rules engine, providers, Alembic migrations, tests, synthetic demo data |
 | `frontend/` | Next.js app and Playwright E2E/accessibility tests |
+| `qa/` | QA report, defect log, black-box probes, evidence logs |
 | `evals/` | Versioned synthetic dataset, evaluation runner, latest results |
 | `docs/` | Product brief, demo script, interview walkthrough, screenshots |
 | `scripts/dev.py`, `Makefile` | Task runner (setup, dev, check, eval, e2e, security) |

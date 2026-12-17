@@ -18,7 +18,9 @@ Last updated: 2026-12-17
   and error states, keyboard navigation, and mobile layout.
 - **Demo recording:** a real 51-second capture of the running app (`docs/demo/`), scripted with Playwright
   (`frontend/capture/`) from the plan in `docs/DEMO_SCRIPT.md`.
-- **Tests:** 102 backend tests (91% coverage) and 14 Playwright E2E, accessibility and mobile tests, all passing.
+- **QA pass:** `qa/QA_REPORT.md` with 34 black-box probes against the Docker stack; defects QA-001 (Medium)
+  and QA-002 (Low) fixed with regression tests (`qa/BUG_REPORTS.md`). Not independent; see the report.
+- **Tests:** 102 backend tests (92% coverage) and 15 Playwright E2E, accessibility and mobile tests, all passing.
 - **Evaluation:** versioned synthetic dataset, keyword baseline, dev and holdout splits, failure analysis
   (`EVALUATION.md`).
 - **Ops:** Dockerfiles and `docker-compose.yml` (PostgreSQL 16). Built and run locally: all services healthy,
@@ -35,7 +37,7 @@ Last updated: 2026-12-17
 |---|---|---|
 | Live-model evaluation | Needs an API key in `.env` (Anthropic, OpenRouter or Groq) | Set the key, then run `cd backend && uv run python ../evals/run_eval.py --provider groq --skip-agent` (or `openrouter` / `anthropic`) and record the results in `EVALUATION.md` |
 | Hosted demo | Not deployed; no URL claimed | Optional: deploy the Docker images |
-| Independent QA review | Same author wrote the code and tests | See `QA_FRAMEWORK_FINAL.md` |
+| Independent QA sign-off | A QA pass was done (`qa/QA_REPORT.md`, 2 defects found and fixed), but by the same agent that wrote the code | A human or separate reviewer confirms the fixes and signs section 20 of the report |
 
 ## Not implemented (out of MVP scope)
 
