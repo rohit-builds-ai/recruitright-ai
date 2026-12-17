@@ -20,7 +20,7 @@ Last updated: 2026-12-17
 - **Evaluation:** versioned synthetic dataset, keyword baseline, dev and holdout splits, failure analysis
   (`EVALUATION.md`).
 - **Ops:** Dockerfiles and `docker-compose.yml` (PostgreSQL 16). Built and run locally: all services healthy,
-  and the E2E suite passes against the stack. `scripts/dev.py` and a `Makefile`. CI workflow written.
+  and the E2E suite passes against the stack. `scripts/dev.py` and a `Makefile`. GitHub Actions CI passes on all five jobs (backend, frontend, E2E, security, Docker), run 50015748129.
 - **Security:** bandit, pip-audit and npm audit are clean (`SECURITY.md`).
 
 ## In progress
@@ -32,7 +32,6 @@ Last updated: 2026-12-17
 | Item | Why | Next step |
 |---|---|---|
 | Live Anthropic evaluation | Needs an API key (the owner will add it to `.env`) | Set `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY`, then run `cd backend && uv run python ../evals/run_eval.py --provider anthropic` and record the results in `EVALUATION.md` |
-| CI run on GitHub | The repository has not been pushed | Push, check that the workflow passes, then add a badge |
 | Hosted demo | Not deployed; no URL claimed | Optional: deploy the Docker images |
 | Demo video / GIF | Needs a screen recording | Follow `docs/DEMO_SCRIPT.md` |
 | Independent QA review | Same author wrote the code and tests | See `QA_FRAMEWORK_FINAL.md` |

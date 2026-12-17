@@ -1,5 +1,7 @@
 # RecruitRight AI
 
+[![CI](https://github.com/rohit-builds-ai/recruitright-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rohit-builds-ai/recruitright-ai/actions/workflows/ci.yml)
+
 **An evidence-first recruiting copilot.** It reads a job description and a stack of resumes. For every
 requirement it shows *where in the resume* the evidence is, or that there isn't any. It drafts interview
 questions and a follow-up email, and nothing is sent until a recruiter approves it.
