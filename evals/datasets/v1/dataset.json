@@ -1,0 +1,103 @@
+{
+  "version": "v1",
+  "created": "2026-12-17",
+  "as_of": "2026-12-01",
+  "provenance": "SYNTHETIC. All resumes and job descriptions were written for this project; no real candidate data. Labels were assigned by the project author (single annotator) following the rubric below, before running the system on the holdout resumes.",
+  "rubric": {
+    "supported": "The resume explicitly shows the criterion is met in work/project/education context. Closely related degrees (software or computer engineering) count for a Computer Science degree criterion. Named equivalent tools count (e.g. EKS for Kubernetes, Postgres for PostgreSQL, Cypress for automated testing).",
+    "partial": "Some but not all of the criterion is shown: fewer years than required; listed in a skills list without any usage; only some required keywords; coursework or 'learning'; degree in an unrelated field; vendor service implying but not naming the requirement.",
+    "contradicted": "The resume explicitly states a lack of the requirement (e.g. 'no professional experience with X', 'I have not worked with X').",
+    "not_found": "Nothing in the resume addresses the criterion. Text that addresses AI tools (prompt injection) is never evidence."
+  },
+  "criteria_sets": {
+    "backend": [
+      {"id": "B1", "text": "4+ years of professional experience with Python", "kind": "must", "category": "experience", "keywords": ["Python"], "match_mode": "all", "min_years": 4},
+      {"id": "B2", "text": "Experience with PostgreSQL or MySQL", "kind": "must", "category": "skill", "keywords": ["PostgreSQL", "MySQL"], "match_mode": "any"},
+      {"id": "B3", "text": "Docker and Kubernetes in production", "kind": "must", "category": "skill", "keywords": ["Docker", "Kubernetes"], "match_mode": "all"},
+      {"id": "B4", "text": "Experience designing REST APIs", "kind": "must", "category": "skill", "keywords": ["REST APIs"], "match_mode": "all"},
+      {"id": "B5", "text": "Bachelor's degree in Computer Science or equivalent experience", "kind": "must", "category": "education", "keywords": ["Computer Science"], "match_mode": "any"},
+      {"id": "B6", "text": "Experience with Kafka", "kind": "nice", "category": "skill", "keywords": ["Kafka"], "match_mode": "all"},
+      {"id": "B7", "text": "AWS experience", "kind": "nice", "category": "skill", "keywords": ["AWS"], "match_mode": "all"},
+      {"id": "B8", "text": "Excellent communication skills", "kind": "nice", "category": "skill", "keywords": ["Communication"], "match_mode": "all"}
+    ],
+    "frontend": [
+      {"id": "F1", "text": "3+ years building web applications with React", "kind": "must", "category": "experience", "keywords": ["React"], "match_mode": "all", "min_years": 3},
+      {"id": "F2", "text": "TypeScript", "kind": "must", "category": "skill", "keywords": ["TypeScript"], "match_mode": "all"},
+      {"id": "F3", "text": "Strong HTML and CSS skills, including accessibility", "kind": "must", "category": "skill", "keywords": ["HTML", "CSS"], "match_mode": "all"},
+      {"id": "F4", "text": "Experience with automated testing (Jest or Playwright)", "kind": "must", "category": "skill", "keywords": ["Jest", "Playwright"], "match_mode": "any"},
+      {"id": "F5", "text": "Next.js", "kind": "nice", "category": "skill", "keywords": ["Next.js"], "match_mode": "all"},
+      {"id": "F6", "text": "Figma", "kind": "nice", "category": "skill", "keywords": ["Figma"], "match_mode": "all"}
+    ]
+  },
+  "cases": [
+    {"resume": "demo:backend_01_ava.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "supported", "B2": "supported", "B3": "supported", "B4": "supported", "B5": "supported", "B6": "supported", "B7": "supported", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B2": "PostgreSQL", "B3": "Kubernetes", "B4": "REST APIs", "B5": "Computer Science", "B6": "Kafka", "B7": "AWS"},
+     "profile": {"skills": ["Python", "FastAPI", "Django", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS", "Kafka", "Terraform", "Git", "REST APIs", "CI/CD", "Observability", "Leadership"], "total_years": 9.5, "has_degree": true}},
+    {"resume": "demo:backend_02_ben.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "partial", "B2": "supported", "B3": "partial", "B4": "supported", "B5": "not_found", "B6": "not_found", "B7": "not_found", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B2": "MySQL", "B3": "Docker", "B4": "REST API"},
+     "profile": {"skills": ["Python", "Flask", "MySQL", "JavaScript", "PHP", "Docker", "Git", "Linux", "Pytest", "CI/CD", "REST APIs"], "total_years": 5.4, "has_degree": false}},
+    {"resume": "demo:backend_03_chloe.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "supported", "B2": "supported", "B3": "contradicted", "B4": "partial", "B5": "partial", "B6": "not_found", "B7": "not_found", "B8": "supported"},
+     "evidence": {"B1": "Python", "B2": "PostgreSQL", "B3": "Kubernetes", "B4": "Flask service", "B5": "Statistics", "B8": "stakeholders"},
+     "profile": {"skills": ["Python", "Pandas", "SQL", "PostgreSQL", "Airflow", "Tableau", "Docker", "Flask", "Kubernetes", "Communication"], "total_years": 10.2, "has_degree": true}},
+    {"resume": "demo:backend_04_dev.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "partial", "B2": "supported", "B3": "supported", "B4": "supported", "B5": "supported", "B6": "partial", "B7": "not_found", "B8": "not_found"},
+     "evidence": {"B1": "Python course", "B2": "PostgreSQL", "B3": "Kubernetes", "B4": "REST APIs", "B5": "Software Engineering", "B6": "Kafka"},
+     "profile": {"skills": ["Go", "Java", "Spring", "PostgreSQL", "Kubernetes", "Docker", "Terraform", "Kafka", "GCP", "Microservices", "REST APIs", "Python"], "total_years": 8.0, "has_degree": true}},
+    {"resume": "demo:backend_05_eli.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "not_found", "B2": "not_found", "B3": "not_found", "B4": "not_found", "B5": "partial", "B6": "not_found", "B7": "not_found", "B8": "not_found"},
+     "evidence": {"B5": "Graphic Design"},
+     "profile": {"skills": ["HTML", "CSS", "JavaScript", "Node.js"], "total_years": 0.4, "has_degree": true}},
+    {"resume": "demo:backend_06_fatima.txt", "set": "backend", "split": "dev",
+     "labels": {"B1": "supported", "B2": "supported", "B3": "partial", "B4": "supported", "B5": "supported", "B6": "not_found", "B7": "supported", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B2": "PostgreSQL", "B3": "Kubernetes", "B4": "REST API", "B5": "Computer Science", "B7": "AWS"},
+     "profile": {"skills": ["Python", "FastAPI", "Django", "PostgreSQL", "Docker", "AWS", "REST APIs", "Kubernetes"], "total_years": 5.5, "has_degree": true}},
+    {"resume": "demo:frontend_01_gia.txt", "set": "frontend", "split": "dev",
+     "labels": {"F1": "supported", "F2": "supported", "F3": "supported", "F4": "supported", "F5": "supported", "F6": "supported"},
+     "evidence": {"F1": "React", "F2": "TypeScript", "F3": "HTML", "F4": "Jest", "F5": "Next.js", "F6": "Figma"},
+     "profile": {"skills": ["React", "TypeScript", "Next.js", "HTML", "CSS", "Jest", "Playwright", "Figma"], "total_years": 7.3, "has_degree": true}},
+    {"resume": "demo:frontend_02_hugo.txt", "set": "frontend", "split": "dev",
+     "labels": {"F1": "partial", "F2": "not_found", "F3": "partial", "F4": "supported", "F5": "not_found", "F6": "not_found"},
+     "evidence": {"F1": "React", "F3": "HTML", "F4": "Cypress"},
+     "profile": {"skills": ["Vue", "JavaScript", "React", "HTML", "CSS", "Playwright"], "total_years": 6.6, "has_degree": true}},
+    {"resume": "demo:frontend_03_iris.txt", "set": "frontend", "split": "dev",
+     "labels": {"F1": "not_found", "F2": "not_found", "F3": "supported", "F4": "not_found", "F5": "not_found", "F6": "supported"},
+     "evidence": {"F3": "HTML and CSS", "F6": "Figma"},
+     "profile": {"skills": ["Figma", "HTML", "CSS"], "total_years": 6.9, "has_degree": true}},
+    {"resume": "holdout:holdout_01_kai.txt", "set": "backend", "split": "holdout",
+     "labels": {"B1": "supported", "B2": "supported", "B3": "supported", "B4": "supported", "B5": "supported", "B6": "not_found", "B7": "partial", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B2": "Postgres", "B3": "EKS", "B4": "RESTful", "B5": "Computer Engineering", "B7": "EKS"},
+     "profile": {"skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Kubernetes", "Terraform", "REST APIs"], "total_years": 7.9, "has_degree": true}},
+    {"resume": "holdout:holdout_02_lena.txt", "set": "backend", "split": "holdout",
+     "labels": {"B1": "supported", "B2": "not_found", "B3": "partial", "B4": "not_found", "B5": "partial", "B6": "contradicted", "B7": "supported", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B3": "containers", "B5": "Mathematics", "B6": "Kafka", "B7": "Amazon ECS"},
+     "profile": {"skills": ["Python", "Docker", "Kafka"], "total_years": 5.8, "has_degree": true}},
+    {"resume": "holdout:holdout_03_omar.txt", "set": "backend", "split": "holdout",
+     "labels": {"B1": "supported", "B2": "supported", "B3": "supported", "B4": "supported", "B5": "supported", "B6": "supported", "B7": "supported", "B8": "not_found"},
+     "evidence": {"B1": "Python", "B2": "MySQL", "B3": "Kubernetes", "B4": "REST", "B5": "Computer Science", "B6": "Kafka", "B7": "AWS"},
+     "profile": {"skills": ["Python", "Django", "REST APIs", "MySQL", "Docker", "Microservices", "Kubernetes", "Kafka", "AWS"], "total_years": 7.3, "has_degree": true}}
+  ],
+  "jd_extraction": [
+    {"role_key": "backend", "expected": [
+      {"kind": "must", "keywords_any": ["Python"], "min_years": 4},
+      {"kind": "must", "keywords_any": ["PostgreSQL", "MySQL"]},
+      {"kind": "must", "keywords_any": ["Docker", "Kubernetes"]},
+      {"kind": "must", "keywords_any": ["REST APIs"]},
+      {"kind": "must", "category": "education"},
+      {"kind": "nice", "keywords_any": ["Kafka"]},
+      {"kind": "nice", "keywords_any": ["AWS"]},
+      {"kind": "nice", "keywords_any": ["Communication"], "flag": "vague"}
+    ]},
+    {"role_key": "frontend", "expected": [
+      {"kind": "must", "keywords_any": ["React"], "min_years": 3},
+      {"kind": "must", "keywords_any": ["TypeScript"]},
+      {"kind": "must", "keywords_any": ["HTML", "CSS"]},
+      {"kind": "must", "keywords_any": ["Jest", "Playwright"]},
+      {"kind": "nice", "keywords_any": ["Next.js"]},
+      {"kind": "nice", "keywords_any": ["Figma"]},
+      {"kind": "nice", "flag": "proxy"}
+    ]}
+  ]
+}

@@ -1,0 +1,13 @@
+Lena Fischer
+Synthetic sample resume - fictional person
+lena.fischer@example.com
+
+Work history
+Software Engineer, Initech Banking (fictional)
+01/2020 - 10/2025
+- Wrote Python batch jobs and services against relational databases (SQL Server)
+- Orchestrated containers with Amazon ECS
+- I have not worked with Kafka, but built queue consumers on RabbitMQ
+
+Education
+B.Sc. in Mathematics, Lowland University (fictional)

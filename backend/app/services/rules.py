@@ -24,6 +24,7 @@ from app.domain import (
 )
 from app.services.documents import Section, section_at, split_sections
 from app.services.grounding import line_span
+from app.services.injection import find_injection_lines, mask
 from app.services.taxonomy import aliases_for, canonicalize, find_skills
 
 # ----------------------------------------------------------------- job description
@@ -267,6 +268,7 @@ def merged_years(blocks: list[ExperienceBlock]) -> float:
 
 
 def extract_profile(text: str, as_of: date) -> CandidateProfile:
+    text = mask(text, find_injection_lines(text))
     sections = split_sections(text)
     names = {s.name for s in sections}
     warnings: list[str] = []
@@ -431,6 +433,7 @@ WORK_SECTIONS = {"experience", "projects", "summary"}
 
 
 def assess(criterion: CriterionDraft, text: str, as_of: date) -> CriterionAssessment:
+    text = mask(text, find_injection_lines(text))
     sections = split_sections(text)
     keywords = criterion.keywords
 

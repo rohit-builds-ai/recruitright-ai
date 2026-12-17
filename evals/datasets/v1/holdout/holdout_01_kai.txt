@@ -1,0 +1,12 @@
+Kai Watanabe
+Synthetic sample resume - fictional person
+kai.watanabe@example.com
+
+Experience
+Staff Engineer – Globex Logistics (fictional)
+2019 – present
+• Python services (FastAPI) on Postgres; containers deployed to EKS
+• Designed RESTful APIs and an internal SDK used by partner teams
+
+Skills: Python · Postgres · Docker · EKS · Terraform
+Education: B.S. Computer Engineering, Pinecrest University (fictional)

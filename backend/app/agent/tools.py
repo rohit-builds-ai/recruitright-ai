@@ -23,6 +23,7 @@ from app.providers.base import AssessedCriterion, Provider, ProviderError
 from app.services.documents import split_sections
 from app.services.drafts import content_hash
 from app.services.grounding import verify_quotes
+from app.services.injection import find_injection_lines
 
 
 class _In(BaseModel):
@@ -146,6 +147,12 @@ def parse_resume(
         if runner
         else work()
     )
+    flagged = find_injection_lines(doc.text)
+    if flagged:
+        profile.warnings.append(
+            f"{len(flagged)} line(s) look like instructions aimed at AI tools (possible prompt injection). "
+            "They were excluded from evidence; review the original resume."
+        )
     cand.profile = profile.model_dump(mode="json")
     if profile.display_name and not cand.display_name:
         cand.display_name = profile.display_name[:200]
@@ -172,6 +179,7 @@ def match_candidate(
         raise ToolFailed("match_candidate", "Role or candidate not found")
     text = cand.document.text
     sections = split_sections(text)
+    blocked = find_injection_lines(text)
     counts: dict[str, int] = {"supported": 0, "partial": 0, "contradicted": 0, "not_found": 0}
     failed: list[str] = []
     dropped_total = 0
@@ -199,7 +207,7 @@ def match_candidate(
                 runner.note("match_candidate", "skipped", {"criterion_id": crit.id}, f"Criterion skipped: {exc}"[:300])
             continue
 
-        spans, dropped = verify_quotes([q.quote for q in assessment.evidence], text, sections)
+        spans, dropped = verify_quotes([q.quote for q in assessment.evidence], text, sections, blocked)
         status, explanation, confidence = assessment.status, assessment.explanation, assessment.confidence
         if status != "not_found" and not spans:
             status, confidence = "not_found", "low"

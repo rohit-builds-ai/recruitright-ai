@@ -11,6 +11,7 @@ import re
 
 from app.domain import SourceSpan
 from app.services.documents import Section, section_at
+from app.services.injection import FlaggedSpan, overlaps
 
 _TRANSLATE = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "•": "*"})
 MIN_QUOTE_CHARS = 3
@@ -57,14 +58,19 @@ def locate(quote: str, text: str, sections: list[Section] | None = None) -> Sour
     )
 
 
-def verify_quotes(quotes: list[str], text: str, sections: list[Section] | None = None) -> tuple[list[SourceSpan], int]:
+def verify_quotes(
+    quotes: list[str],
+    text: str,
+    sections: list[Section] | None = None,
+    blocked: list[FlaggedSpan] | None = None,
+) -> tuple[list[SourceSpan], int]:
     """Verify model-provided quotes. Returns (verified spans, number dropped)."""
     verified: list[SourceSpan] = []
     dropped = 0
     seen: set[tuple[int, int]] = set()
     for quote in quotes:
         span = locate(quote, text, sections)
-        if span is None:
+        if span is None or (blocked and overlaps(blocked, span.start, span.end)):
             dropped += 1
             continue
         if (span.start, span.end) in seen:

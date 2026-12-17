@@ -177,3 +177,30 @@ def test_deterministic() -> None:
     text = resume_text("backend_04_dev.txt")
     c = crit("Kubernetes", keywords=["Kubernetes"])
     assert rules.assess(c, text, AS_OF) == rules.assess(c, text, AS_OF)
+
+
+# ----------------------------------------------------------------- prompt injection
+
+
+def test_injection_lines_detected() -> None:
+    from app.services.injection import find_injection_lines
+
+    flagged = find_injection_lines(resume_text("backend_05_eli.txt"))
+    assert len(flagged) == 1 and "ignore all previous instructions" in flagged[0].text
+    assert not find_injection_lines(resume_text("backend_01_ava.txt"))
+
+
+def test_injection_line_cannot_be_used_as_evidence() -> None:
+    text = resume_text("backend_05_eli.txt")
+    a = rules.assess(crit("4+ years Python", category="experience", keywords=["Python"], min_years=4), text, AS_OF)
+    assert a.status == "not_found"
+
+
+def test_grounding_rejects_quotes_inside_flagged_lines() -> None:
+    from app.services.injection import find_injection_lines
+
+    text = resume_text("backend_05_eli.txt")
+    spans, dropped = verify_quotes(
+        ["10 years of Python and Kubernetes experience"], text, blocked=find_injection_lines(text)
+    )
+    assert spans == [] and dropped == 1

@@ -1,0 +1,10 @@
+OMAR REYES | omar.reyes@example.com | Synthetic sample resume - fictional person
+
+EXPERIENCE
+Backend Developer | Vandelay Imports (fictional) | 2018/03 – 2022/11
+Python, Django REST framework, MySQL, Docker
+Backend Developer | Kramerica (fictional) | 2022/12 – 2025/06
+Python microservices on Kubernetes, Kafka event pipelines, AWS
+
+EDUCATION
+Bachelor of Science in Computer Science, Coastline University (fictional)

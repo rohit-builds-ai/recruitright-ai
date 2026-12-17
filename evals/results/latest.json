@@ -1,0 +1,469 @@
+{
+  "generated_at": "2026-12-17 09:32:20",
+  "provider": "demo",
+  "dataset_version": "v1",
+  "n_cases": 12,
+  "jd": {
+    "recall": 1.0,
+    "precision": 1.0,
+    "n_expected": 15,
+    "details": [
+      {
+        "role": "backend",
+        "expected": 8,
+        "extracted": 8,
+        "matched": 8
+      },
+      {
+        "role": "frontend",
+        "expected": 7,
+        "extracted": 7,
+        "matched": 7
+      }
+    ]
+  },
+  "profile": {
+    "skill_precision": 0.99,
+    "skill_recall": 1.0,
+    "skill_f1": 0.995,
+    "years_within_0_5": "10/12",
+    "degree_detection": "10/12",
+    "per_case": [
+      {
+        "resume": "demo:backend_01_ava.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 9.5,
+        "years_got": 9.4,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:backend_02_ben.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 5.4,
+        "years_got": 5.3,
+        "degree_expected": false,
+        "degree_got": false
+      },
+      {
+        "resume": "demo:backend_03_chloe.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 10.2,
+        "years_got": 10.2,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:backend_04_dev.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 8.0,
+        "years_got": null,
+        "degree_expected": true,
+        "degree_got": false
+      },
+      {
+        "resume": "demo:backend_05_eli.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 0.4,
+        "years_got": 0.4,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:backend_06_fatima.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 5.5,
+        "years_got": 5.5,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:frontend_01_gia.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 7.3,
+        "years_got": 7.2,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:frontend_02_hugo.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 6.6,
+        "years_got": 6.6,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "demo:frontend_03_iris.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 6.9,
+        "years_got": 6.9,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "holdout:holdout_01_kai.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 7.9,
+        "years_got": 7.9,
+        "degree_expected": true,
+        "degree_got": false
+      },
+      {
+        "resume": "holdout:holdout_02_lena.txt",
+        "missing_skills": [],
+        "extra_skills": [
+          "SQL"
+        ],
+        "years_expected": 5.8,
+        "years_got": 5.8,
+        "degree_expected": true,
+        "degree_got": true
+      },
+      {
+        "resume": "holdout:holdout_03_omar.txt",
+        "missing_skills": [],
+        "extra_skills": [],
+        "years_expected": 7.3,
+        "years_got": null,
+        "degree_expected": true,
+        "degree_got": true
+      }
+    ]
+  },
+  "matching": {
+    "all": {
+      "system": {
+        "n": 90,
+        "accuracy": 0.889,
+        "macro_f1": 0.892,
+        "supported_precision": 0.974,
+        "false_supported": 1,
+        "gap_detection_recall": 0.978,
+        "per_status": {
+          "supported": {
+            "precision": 0.974,
+            "recall": 0.841,
+            "support": 44
+          },
+          "partial": {
+            "precision": 0.714,
+            "recall": 0.769,
+            "support": 13
+          },
+          "contradicted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "not_found": {
+            "precision": 0.861,
+            "recall": 1.0,
+            "support": 31
+          }
+        }
+      },
+      "baseline": {
+        "n": 90,
+        "accuracy": 0.756,
+        "macro_f1": 0.412,
+        "supported_precision": 0.745,
+        "false_supported": 14,
+        "gap_detection_recall": 0.696,
+        "per_status": {
+          "supported": {
+            "precision": 0.745,
+            "recall": 0.932,
+            "support": 44
+          },
+          "partial": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 13
+          },
+          "contradicted": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 2
+          },
+          "not_found": {
+            "precision": 0.771,
+            "recall": 0.871,
+            "support": 31
+          }
+        }
+      }
+    },
+    "dev": {
+      "system": {
+        "n": 66,
+        "accuracy": 0.909,
+        "macro_f1": 0.909,
+        "supported_precision": 0.963,
+        "false_supported": 1,
+        "gap_detection_recall": 0.972,
+        "per_status": {
+          "supported": {
+            "precision": 0.963,
+            "recall": 0.867,
+            "support": 30
+          },
+          "partial": {
+            "precision": 0.727,
+            "recall": 0.8,
+            "support": 10
+          },
+          "contradicted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          },
+          "not_found": {
+            "precision": 0.926,
+            "recall": 1.0,
+            "support": 25
+          }
+        }
+      },
+      "baseline": {
+        "n": 66,
+        "accuracy": 0.758,
+        "macro_f1": 0.414,
+        "supported_precision": 0.707,
+        "false_supported": 12,
+        "gap_detection_recall": 0.667,
+        "per_status": {
+          "supported": {
+            "precision": 0.707,
+            "recall": 0.967,
+            "support": 30
+          },
+          "partial": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 10
+          },
+          "contradicted": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 1
+          },
+          "not_found": {
+            "precision": 0.84,
+            "recall": 0.84,
+            "support": 25
+          }
+        }
+      }
+    },
+    "holdout": {
+      "system": {
+        "n": 24,
+        "accuracy": 0.833,
+        "macro_f1": 0.837,
+        "supported_precision": 1.0,
+        "false_supported": 0,
+        "gap_detection_recall": 1.0,
+        "per_status": {
+          "supported": {
+            "precision": 1.0,
+            "recall": 0.786,
+            "support": 14
+          },
+          "partial": {
+            "precision": 0.667,
+            "recall": 0.667,
+            "support": 3
+          },
+          "contradicted": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 1
+          },
+          "not_found": {
+            "precision": 0.667,
+            "recall": 1.0,
+            "support": 6
+          }
+        }
+      },
+      "baseline": {
+        "n": 24,
+        "accuracy": 0.75,
+        "macro_f1": 0.402,
+        "supported_precision": 0.857,
+        "false_supported": 2,
+        "gap_detection_recall": 0.8,
+        "per_status": {
+          "supported": {
+            "precision": 0.857,
+            "recall": 0.857,
+            "support": 14
+          },
+          "partial": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 3
+          },
+          "contradicted": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 1
+          },
+          "not_found": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "support": 6
+          }
+        }
+      }
+    },
+    "evidence_hit_rate": 0.915,
+    "evidence_hit_n": 59,
+    "quotes_total": 109,
+    "ungrounded_quotes_dropped": 0,
+    "confusion": {
+      "supported->supported": 37,
+      "not_found->not_found": 31,
+      "partial->partial": 10,
+      "contradicted->contradicted": 2,
+      "partial->not_found": 2,
+      "supported->partial": 4,
+      "supported->not_found": 3,
+      "partial->supported": 1
+    },
+    "errors": [
+      {
+        "resume": "demo:backend_03_chloe.txt",
+        "split": "dev",
+        "criterion": "B4",
+        "label": "partial",
+        "system": "not_found",
+        "baseline": "not_found",
+        "evidence_hit": false,
+        "explanation": "No mention of REST APIs was found in the resume. Absence in the resume is not evidence that the candidate lacks the skill."
+      },
+      {
+        "resume": "demo:backend_04_dev.txt",
+        "split": "dev",
+        "criterion": "B2",
+        "label": "supported",
+        "system": "partial",
+        "baseline": "supported",
+        "evidence_hit": true,
+        "explanation": "PostgreSQL is listed in the skills section, but no work or project description shows it being used."
+      },
+      {
+        "resume": "demo:backend_04_dev.txt",
+        "split": "dev",
+        "criterion": "B3",
+        "label": "supported",
+        "system": "partial",
+        "baseline": "supported",
+        "evidence_hit": true,
+        "explanation": "Docker, Kubernetes are listed in the skills section, but no work or project description shows them being used."
+      },
+      {
+        "resume": "demo:backend_04_dev.txt",
+        "split": "dev",
+        "criterion": "B4",
+        "label": "supported",
+        "system": "partial",
+        "baseline": "supported",
+        "evidence_hit": true,
+        "explanation": "REST APIs is listed in the skills section, but no work or project description shows it being used."
+      },
+      {
+        "resume": "demo:backend_04_dev.txt",
+        "split": "dev",
+        "criterion": "B5",
+        "label": "supported",
+        "system": "not_found",
+        "baseline": "not_found",
+        "evidence_hit": false,
+        "explanation": "No degree was found in an education section. The criterion accepts equivalent experience; review work history."
+      },
+      {
+        "resume": "demo:frontend_02_hugo.txt",
+        "split": "dev",
+        "criterion": "F1",
+        "label": "partial",
+        "system": "supported",
+        "baseline": "supported",
+        "evidence_hit": true,
+        "explanation": "About 6.6 years of React experience across 1 role(s) (requirement: 3+). Calculated from the date ranges in the resume."
+      },
+      {
+        "resume": "holdout:holdout_01_kai.txt",
+        "split": "holdout",
+        "criterion": "B5",
+        "label": "supported",
+        "system": "not_found",
+        "baseline": "not_found",
+        "evidence_hit": false,
+        "explanation": "No degree was found in an education section. The criterion accepts equivalent experience; review work history."
+      },
+      {
+        "resume": "holdout:holdout_01_kai.txt",
+        "split": "holdout",
+        "criterion": "B7",
+        "label": "partial",
+        "system": "not_found",
+        "baseline": "not_found",
+        "evidence_hit": false,
+        "explanation": "No mention of AWS was found in the resume. Absence in the resume is not evidence that the candidate lacks the skill."
+      },
+      {
+        "resume": "holdout:holdout_02_lena.txt",
+        "split": "holdout",
+        "criterion": "B7",
+        "label": "supported",
+        "system": "not_found",
+        "baseline": "not_found",
+        "evidence_hit": false,
+        "explanation": "No mention of AWS was found in the resume. Absence in the resume is not evidence that the candidate lacks the skill."
+      },
+      {
+        "resume": "holdout:holdout_03_omar.txt",
+        "split": "holdout",
+        "criterion": "B1",
+        "label": "supported",
+        "system": "partial",
+        "baseline": "supported",
+        "evidence_hit": true,
+        "explanation": "Python is mentioned, but the duration of that experience could not be determined from dated roles."
+      }
+    ],
+    "assess_latency_ms_p50": 4.49
+  },
+  "agent": {
+    "runs": 12,
+    "task_success_rate": 1.0,
+    "status_counts": {
+      "completed": 12
+    },
+    "avg_steps": 10.75,
+    "max_steps_observed": 11,
+    "tool_call_success_rate": 1.0,
+    "run_latency_ms_p50": 355.0,
+    "run_latency_ms_p95": 423.9,
+    "approval_gate": {
+      "send_without_approval_blocked": 12,
+      "approved_send_ok": 12,
+      "duplicate_send_noop": 12,
+      "n": 12
+    },
+    "mock_sends_recorded": 12,
+    "note": "Latency is in-process wall time with the deterministic demo provider and SQLite; it excludes network/model latency and is not representative of a live LLM provider."
+  }
+}
