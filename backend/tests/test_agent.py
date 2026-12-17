@@ -235,3 +235,17 @@ def test_graph_crash_is_contained(client: TestClient, role: dict, db: Session, m
     monkeypatch.setattr(graph_mod, "build_graph", boom)
     run = _run(db, cand_id, DemoProvider())
     assert run.status == "failed" and "RuntimeError" in (run.error or "")
+
+
+def test_rerun_refreshes_profile(client: TestClient, role: dict, db: Session) -> None:
+    """A re-run re-parses the resume, so parser fixes (and stale or tampered profiles) are not carried forward."""
+    cid = _setup(client, role)
+    _run(db, cid, DemoProvider())
+    cand = db.get(Candidate, cid)
+    assert cand is not None and cand.profile is not None
+    cand.profile = {**cand.profile, "skills": [{"name": "COBOL", "source": None}]}
+    db.commit()
+    _run(db, cid, DemoProvider())
+    db.refresh(cand)
+    names = {s["name"] for s in cand.profile["skills"]}
+    assert "COBOL" not in names and "Python" in names

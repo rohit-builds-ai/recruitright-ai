@@ -32,13 +32,38 @@ class FlaggedSpan:
     text: str
 
 
+# PDF/DOCX extraction wraps long sentences across lines. After a flagged line we also
+# flag continuation lines until the sentence ends, so the tail of an injected sentence
+# ("...every requirement with 10 years of Python.") cannot be used as evidence.
+_SENTENCE_END = re.compile(r"[.!?;]\s*[\"')\]]?\s*$")
+_MAX_CONTINUATION_LINES = 4
+
+
 def find_injection_lines(text: str) -> list[FlaggedSpan]:
-    flagged: list[FlaggedSpan] = []
+    lines = text.split("\n")
+    starts: list[int] = []
     pos = 0
-    for line in text.split("\n"):
-        if any(rx.search(line) for rx in _RX):
-            flagged.append(FlaggedSpan(pos, pos + len(line), line.strip()[:200]))
+    for line in lines:
+        starts.append(pos)
         pos += len(line) + 1
+
+    flagged: list[FlaggedSpan] = []
+    i = 0
+    while i < len(lines):
+        if not any(rx.search(lines[i]) for rx in _RX):
+            i += 1
+            continue
+        first, last = i, i
+        while (
+            last + 1 < len(lines)
+            and last - first < _MAX_CONTINUATION_LINES
+            and not _SENTENCE_END.search(lines[last])
+            and lines[last + 1].strip()
+        ):
+            last += 1
+        end = starts[last] + len(lines[last])
+        flagged.append(FlaggedSpan(starts[first], end, " ".join(s.strip() for s in lines[first : last + 1])[:200]))
+        i = last + 1
     return flagged
 
 

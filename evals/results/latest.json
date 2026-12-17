@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 09:32:20",
+  "generated_at": "2026-12-17 12:25:53",
   "provider": "demo",
   "dataset_version": "v1",
   "n_cases": 12,
@@ -444,7 +444,7 @@
         "explanation": "Python is mentioned, but the duration of that experience could not be determined from dated roles."
       }
     ],
-    "assess_latency_ms_p50": 4.49
+    "assess_latency_ms_p50": 4.07
   },
   "agent": {
     "runs": 12,
@@ -455,8 +455,8 @@
     "avg_steps": 10.75,
     "max_steps_observed": 11,
     "tool_call_success_rate": 1.0,
-    "run_latency_ms_p50": 355.0,
-    "run_latency_ms_p95": 423.9,
+    "run_latency_ms_p50": 317.2,
+    "run_latency_ms_p95": 343.2,
     "approval_gate": {
       "send_without_approval_blocked": 12,
       "approved_send_ok": 12,

@@ -73,7 +73,12 @@ def build_graph(ctx: RunContext):  # type: ignore[no-untyped-def]
 
     def parse_resume(state: RunState) -> RunState:
         profile = tools.parse_resume(
-            ctx.db, ctx.runner, ctx.provider, tools.CandidateInput(candidate_id=state["candidate_id"]), ctx.as_of
+            ctx.db,
+            ctx.runner,
+            ctx.provider,
+            tools.CandidateInput(candidate_id=state["candidate_id"]),
+            ctx.as_of,
+            force=True,  # every run is an explicit recruiter request; never reuse a stale profile
         )
         return {"warnings": list(state.get("warnings", [])) + profile.warnings}
 

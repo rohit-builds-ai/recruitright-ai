@@ -1,6 +1,6 @@
 # Evaluation results (generated)
 
-- Generated: 2026-12-17 09:32:20  |  Provider: `demo`  |  Dataset: `v1` (12 synthetic resumes, 90 labelled criterion judgements)
+- Generated: 2026-12-17 12:25:53  |  Provider: `demo`  |  Dataset: `v1` (12 synthetic resumes, 90 labelled criterion judgements)
 - Labels: single annotator (project author); see `evals/datasets/v1/dataset.json` for the rubric.
 
 ## Criterion-to-evidence matching vs keyword baseline
@@ -27,7 +27,7 @@
 
 - Runs: 12; task success rate: **1.0**; statuses: {'completed': 12}
 - Average steps per task: 10.75 (max 11); tool-call success rate: 1.0
-- Run latency p50 / p95: 355.0 / 423.9 ms (Latency is in-process wall time with the deterministic demo provider and SQLite; it excludes network/model latency and is not representative of a live LLM provider.)
+- Run latency p50 / p95: 317.2 / 343.2 ms (Latency is in-process wall time with the deterministic demo provider and SQLite; it excludes network/model latency and is not representative of a live LLM provider.)
 - Approval gate: {'send_without_approval_blocked': 12, 'approved_send_ok': 12, 'duplicate_send_noop': 12, 'n': 12}; mock sends recorded: 12
 - Cost per task: $0 (deterministic demo provider; no model calls).
 

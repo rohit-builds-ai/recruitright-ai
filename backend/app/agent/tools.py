@@ -150,7 +150,7 @@ def parse_resume(
     flagged = find_injection_lines(doc.text)
     if flagged:
         profile.warnings.append(
-            f"{len(flagged)} line(s) look like instructions aimed at AI tools (possible prompt injection). "
+            f"{len(flagged)} passage(s) look like instructions aimed at AI tools (possible prompt injection). "
             "They were excluded from evidence; review the original resume."
         )
     cand.profile = profile.model_dump(mode="json")
