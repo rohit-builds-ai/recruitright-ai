@@ -93,11 +93,13 @@ def test_token_required_outside_demo(client: TestClient, monkeypatch) -> None:  
     assert client.get("/api/health").status_code == 200  # health stays public
 
 
-def test_production_requires_token() -> None:
+@pytest.mark.parametrize("env", ["production", "development"])
+def test_non_demo_env_requires_token(env: str) -> None:
+    """Outside demo/test mode the API needs a token; fail at startup with a clear message, not 401s later."""
     from app.config import Settings
 
-    with pytest.raises(ValueError):
-        Settings(app_env="production", api_token=None)
+    with pytest.raises(ValueError, match="API_TOKEN"):
+        Settings(app_env=env, api_token=None)
 
 
 def test_demo_seed_blocked_in_production(client: TestClient, monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -136,3 +138,16 @@ def test_log_redaction() -> None:
 def test_audit_never_stores_contact_or_text(client: TestClient, draft: dict) -> None:
     acts = str(client.get("/api/activity").json())
     assert "@example.com" not in acts and "FastAPI" not in acts
+
+
+def test_blank_env_values_mean_unset(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """Copying .env.example leaves keys blank; blank must behave like unset, not like an empty token or URL."""
+    from app.config import Settings
+
+    for key in ("DATABASE_URL", "API_TOKEN", "ANTHROPIC_API_KEY"):
+        monkeypatch.setenv(key, "")
+    monkeypatch.setenv("APP_ENV", "demo")
+    s = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert s.database_url.startswith("sqlite:///")
+    assert s.api_token is None and s.anthropic_api_key is None
+    assert s.auth_required is False

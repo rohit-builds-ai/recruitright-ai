@@ -72,7 +72,8 @@ RecruitRight AI turns a job description and a set of resumes into **criterion-le
 11. `docker compose up` starts the app.
 12. The README describes only implemented behaviour and measured results.
 
-## 8. Success metrics (all *Not evaluated yet* until measured)
+## 8. Success metrics
+Measured for the demo provider on 2026-12-17; see `EVALUATION.md`. The Anthropic provider: *Not evaluated yet*.
 - **Primary:** criterion-to-evidence label accuracy and evidence F1 on the labelled synthetic set, compared with a keyword baseline.
 - **Secondary:** field-level extraction precision and recall, unsupported-claim rate, missing-evidence detection rate, agent task success, tool-call success, approval-gate correctness, steps per task, p50/p95 latency, cost per task.
 

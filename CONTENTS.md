@@ -1,14 +1,16 @@
-# AI Recruitment Copilot — Agent Kit Contents
+# Repository contents
 
-This is an implementation instruction pack, not a completed application.
+The application is implemented. Start with `README.md`. This file maps the repository.
 
-1. Read `AGENTS.md` first and follow its phase gates.
-2. Read `PRD.md`, `ARCHITECTURE.md`, and `SECURITY.md`.
-3. Complete product discovery and design research before implementation.
-4. Build one vertical slice, add tests, and update `STATUS.md`.
-5. Never invent metrics, screenshots, deployment links, or research findings.
-
-Design research URLs:
-- https://www.boardui.com/
-- https://motionsites.ai/mcp
-- https://www.toools.design/mcp
+| Path | What it is |
+|---|---|
+| `backend/` | FastAPI app, LangGraph workflow, rules engine, providers, Alembic migrations, tests, synthetic demo data |
+| `frontend/` | Next.js app and Playwright E2E/accessibility tests |
+| `evals/` | Versioned synthetic dataset, evaluation runner, latest results |
+| `docs/` | Product brief, demo script, screenshots |
+| `scripts/dev.py`, `Makefile` | Task runner (setup, dev, check, eval, e2e, security) |
+| `docker-compose.yml` | PostgreSQL + backend + frontend |
+| `.github/workflows/ci.yml` | CI: lint, types, tests, eval, E2E, security, Docker build |
+| `AGENTS.md`, `PRD.md`, `RECRUITRIGHT-AI.md`, `QA_FRAMEWORK_FINAL.md` | Original build instructions and requirements |
+| `ARCHITECTURE.md`, `DECISIONS.md`, `SECURITY.md`, `EVALUATION.md`, `TESTING.md`, `RUNBOOK.md`, `STATUS.md`, `ROADMAP.md` | Engineering documentation |
+| `DESIGN_SYSTEM.md`, `DESIGN_INSPIRATION.md` | Design principles and reference research |

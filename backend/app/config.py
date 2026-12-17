@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=(BACKEND_DIR.parent / ".env", BACKEND_DIR / ".env"),
         env_file_encoding="utf-8",
+        env_ignore_empty=True,  # a blank KEY= (as in .env.example) means "use the default"
         extra="ignore",
     )
 
@@ -51,8 +52,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check(self) -> Settings:
-        if self.app_env == "production" and not self.api_token:
-            raise ValueError("API_TOKEN is required when APP_ENV=production")
+        if self.app_env in ("development", "production") and not self.api_token:
+            raise ValueError(f"API_TOKEN is required when APP_ENV={self.app_env}. Set it, or use APP_ENV=demo locally.")
         if self.llm_provider == "anthropic" and self.anthropic_api_key is None:
             # The SDK can also resolve credentials from an `ant auth login` profile,
             # so a missing key is allowed; the provider reports failure at call time.

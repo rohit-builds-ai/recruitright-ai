@@ -200,7 +200,7 @@ function CriterionRow({ c, onEdit, roleId }: { c: Criterion; onEdit: () => void;
               {c.match_mode === "any" ? "Any of" : "All of"}: <span className="text-foreground">{c.keywords.join(", ")}</span>
             </span>
           )}
-          <span>· {c.source === "recruiter" ? "Added by recruiter" : `Extracted (${c.source})`}</span>
+          <span>· {c.source === "recruiter" ? "Added by recruiter" : "Extracted from the job description"}</span>
         </div>
         {c.ambiguity_note && (
           <p className="flex items-start gap-1.5 rounded-md bg-warning-soft px-2 py-1.5 text-xs text-warning">

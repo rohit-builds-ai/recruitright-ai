@@ -136,4 +136,4 @@ class ToolRunner:
             if not will_retry:
                 raise ToolFailed(tool, err)
             backoff = self.base_backoff_s * (2 ** (attempt - 1))
-            self._sleep(backoff + random.uniform(0, backoff))  # noqa: S311 - jitter, not crypto
+            self._sleep(backoff + random.uniform(0, backoff))  # noqa: S311  # nosec B311 - jitter, not crypto

@@ -16,7 +16,7 @@ Accessed 2026-12-17 by fetching each page (all returned HTTP 200). Only what was
   - TanStack-style sortable tables.
   - An upload component with explicit validation and progress states.
   - A visible "agent running" state.
-- **Adapted:** we use shadcn/ui on Radix, not BoardUI's React Aria components. The free tier's component list and licence could not be confirmed, and the shadcn code is copied into the repo under the MIT licence. See ADR-006. BoardUI's component code was not copied.
+- **Adapted:** we use shadcn/ui (generated on Base UI primitives), not BoardUI's React Aria components. The free tier's component list and licence could not be confirmed, and the shadcn code is copied into the repo under the MIT licence. See ADR-006. BoardUI's component code was not copied.
 - **Rejected:** decorative iridescent motion and count-up headline animation. A recruiter dashboard is read for evidence, and motion would distract.
 
 ## 2. MotionSites MCP — https://motionsites.ai/mcp

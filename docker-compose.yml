@@ -1,0 +1,53 @@
+# Full stack: PostgreSQL + FastAPI backend + Next.js frontend.
+#   docker compose up --build      -> http://localhost:3000
+# Runs in demo mode (deterministic rules engine, no API key, mock email) unless you set
+# LLM_PROVIDER=anthropic and ANTHROPIC_API_KEY in a root .env file.
+name: recruitright
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: recruitright
+      POSTGRES_PASSWORD: recruitright-local-only
+      POSTGRES_DB: recruitright
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U recruitright -d recruitright"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      APP_ENV: ${APP_ENV:-demo}
+      DATABASE_URL: postgresql://recruitright:recruitright-local-only@db:5432/recruitright
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+      API_TOKEN: ${API_TOKEN:-}
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    volumes:
+      - uploads:/app/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  pgdata:
+  uploads:

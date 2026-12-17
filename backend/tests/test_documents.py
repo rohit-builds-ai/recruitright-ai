@@ -102,3 +102,17 @@ def test_sections_detected() -> None:
     names = [s.name for s in split_sections(resume_text("backend_01_ava.txt"))]
     assert names[:2] == ["header", "summary"]
     assert {"experience", "skills", "education", "certifications"} <= set(names)
+
+
+def test_rejects_encrypted_pdf() -> None:
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter()
+    for page in PdfReader(io.BytesIO(make_pdf(resume_text("backend_01_ava.txt")))).pages:
+        writer.add_page(page)
+    writer.encrypt("secret")
+    buf = io.BytesIO()
+    writer.write(buf)
+    with pytest.raises(DocumentError) as exc:
+        extract("locked.pdf", buf.getvalue(), max_bytes=10_000_000, max_pages=20, min_chars=50)
+    assert exc.value.code == "encrypted"

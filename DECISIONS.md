@@ -21,8 +21,9 @@
 **Decision:** Only the multi-step analysis (parse → match → questions → draft → stop for approval) is a LangGraph `StateGraph`. Each node calls a typed tool through a wrapper that adds a timeout, limited retries with backoff and jitter, a step counter and trace logging. Creating roles and uploading files are ordinary FastAPI services.
 **Reason:** The graph is useful where there is branching, retrying and partial failure. Using agents for CRUD would add complexity with no benefit.
 
-## ADR-006 — UI components: shadcn/ui (Radix) + Tailwind v4, informed by BoardUI (2026-12-17)
-**Decision:** Use shadcn/ui components copied into the repo (MIT licence), Tailwind CSS v4 and TanStack Table. Follow the dashboard patterns studied in BoardUI (see `DESIGN_INSPIRATION.md`).
+## ADR-006 — UI components: shadcn/ui + Tailwind v4, informed by BoardUI (2026-12-17)
+**Decision:** Use shadcn/ui components copied into the repo (MIT licence) and Tailwind CSS v4. Follow the dashboard patterns studied in BoardUI (see `DESIGN_INSPIRATION.md`).
+**Amended during build:** the current shadcn CLI generates components on **Base UI** primitives (`@base-ui/react`) rather than Radix; we kept its default. TanStack Table was dropped: candidate lists are short, deliberately unsorted (no ranking), and a semantic `<table>` is simpler and fully accessible. Form selects use native `<select>` elements for keyboard and screen-reader reliability.
 **Alternatives:** BoardUI components. BoardUI was studied, but its free-tier component list and full licence terms could not be confirmed from the fetched page, and the Pro templates are paid. This is a documented substitution, not a silent one, and can be revisited.
 
 ## ADR-007 — No embeddings or vector database in the MVP (2026-12-17)
@@ -35,3 +36,20 @@
 
 ## ADR-009 — Task runner (2026-12-17)
 **Decision:** A `Makefile` for Linux, macOS and CI, plus a `scripts/dev.py` task runner that works on Windows, where `make` is often missing.
+
+## ADR-010 — Client-side data fetching behind a same-origin proxy (2026-12-17)
+**Decision:** All data is fetched in the browser with TanStack Query from `/api/*`, which Next.js rewrites to FastAPI. Data views render only after hydration (`ClientGate`).
+**Reason:** The backend owns auth, validation and every decision; a single typed client keeps one source of truth. Same-origin avoids CORS and keeps the bearer token out of server components. Rendering after hydration avoids mismatches when shared queries resolve before later Suspense boundaries hydrate.
+**Trade-off:** No server-rendered data (a skeleton shows first). Acceptable for an authenticated internal tool; not suitable for public, SEO-relevant pages.
+
+## ADR-011 — Each analysis run re-parses the resume (2026-12-17)
+**Decision:** `parse_resume` runs with `force=True` on every run instead of reusing the stored profile.
+**Reason:** Runs are explicit recruiter requests. Reusing a profile carried forward parser bugs: the wrapped prompt-injection continuation stayed in Eli's skills after the fix. One extra provider call per run is a small cost for correctness.
+
+## ADR-012 — Non-demo environments require a token at startup (2026-12-17)
+**Decision:** `APP_ENV=development|production` without `API_TOKEN` fails at startup with a clear message. Blank environment values are treated as unset (`env_ignore_empty`).
+**Reason:** Previously, `development` without a token rejected every request with 401 and no explanation, and a blank `API_TOKEN=` copied from `.env.example` would have turned on auth in demo mode.
+
+## ADR-013 — Prompt-injection spans cover wrapped lines (2026-12-17)
+**Decision:** A flagged line extends over following non-blank lines until the sentence ends (at most 4 extra lines).
+**Reason:** PDF extraction wraps long sentences. Flagging only the matching line let the tail of an injected sentence become "evidence". Over-flagging an innocent next line only removes text from evidence, which is the safe direction.
