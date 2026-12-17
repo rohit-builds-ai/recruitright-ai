@@ -4,6 +4,16 @@ All data in the demo is synthetic: the names, companies and resumes are fictiona
 
 ## 60-second capture plan
 
+A recording that follows this plan is in `docs/demo/` (51 s, real capture from the Docker stack, demo
+provider). To re-record it against a freshly reset stack (`docker compose down -v && docker compose up -d`):
+
+```bash
+cd frontend && npx playwright test --config capture/playwright.capture.config.ts
+cd .. && V=frontend/test-results/capture/demo.capture.ts-demo/video.webm
+ffmpeg -y -i "$V" -c:v libx264 -crf 28 -pix_fmt yuv420p -movflags +faststart -an docs/demo/recruitright-demo.mp4
+ffmpeg -y -i "$V" -vf "fps=6,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" docs/demo/recruitright-demo.gif
+```
+
 Record at 1440×900 with the Docker or local stack, after clicking **Load demo data** and **Analyse all**
 on the backend role.
 

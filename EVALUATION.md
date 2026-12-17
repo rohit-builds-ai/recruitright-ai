@@ -68,7 +68,7 @@ otherwise. It is the obvious thing a keyword-matching applicant tracking system 
 | Steps per task | mean 10.75, max 11 (budget is 12 + criteria − 1) |
 | Tool-call success rate | 1.0 |
 | Approval gate | 12 of 12 sends blocked before approval; 12 of 12 approved sends succeeded; 12 of 12 duplicate sends were no-ops |
-| Latency p50 / p95 | 317 / 343 ms in-process with the demo provider and SQLite. **Not representative** of a live model, which adds network and generation time |
+| Latency p50 / p95 | 339 / 368 ms in-process with the demo provider and SQLite. **Not representative** of a live model, which adds network and generation time |
 | Cost per task | $0 (no model calls). Live-model cost: **Not evaluated yet** |
 
 ## Failure analysis

@@ -231,9 +231,7 @@ def match_candidate(
         if existing is None:
             db.add(row)
         db.commit()
-    if cand.stage == "new":
-        cand.stage = "reviewing"
-        db.commit()
+    # Stage is never changed by the workflow (FR-14): only a recruiter moves a candidate.
     return {"counts": counts, "failed_criteria": failed, "dropped_claims": dropped_total}
 
 

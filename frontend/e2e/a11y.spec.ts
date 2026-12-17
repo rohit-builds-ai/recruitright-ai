@@ -40,3 +40,21 @@ test("primary navigation works with the keyboard", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/roles$/);
 });
+
+// QA-002: the Content-Security-Policy must not block anything the app itself needs.
+test("core pages load with the CSP header and no CSP violations", async ({ page, request }) => {
+  const violations: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text());
+  });
+  const roles = await (await request.get("/api/roles")).json();
+  const role = roles.find((r: { is_synthetic: boolean }) => r.is_synthetic);
+  const cands = await (await request.get(`/api/roles/${role.id}/candidates`)).json();
+  for (const path of [...PAGES, `/roles/${role.id}`, `/candidates/${cands[0].id}`]) {
+    const res = await page.goto(path);
+    expect(res?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+  }
+  expect(violations).toEqual([]);
+});

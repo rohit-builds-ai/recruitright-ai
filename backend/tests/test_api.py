@@ -56,7 +56,7 @@ def test_end_to_end_recruiter_journey(client: TestClient, role: dict) -> None:
             assert text[span["start"] : span["end"]] == span["quote"]
     assert detail["coverage"]["must_supported"] >= 3
     assert detail["display_name"] == "Ava Moreno"
-    assert detail["stage"] == "reviewing"
+    assert detail["stage"] == "new"  # QA-001 / FR-14: analysis never changes the stage; only a recruiter does
     # 6. interview questions exist, are linked to criteria, and are editable
     qs = detail["questions"]
     assert any(q["criterion_id"] for q in qs) and any(q["kind"] == "behavioral" for q in qs)

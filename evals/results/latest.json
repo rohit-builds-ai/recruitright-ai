@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17 12:25:53",
+  "generated_at": "2026-12-17 15:25:21",
   "provider": "demo",
   "dataset_version": "v1",
   "n_cases": 12,
@@ -444,7 +444,7 @@
         "explanation": "Python is mentioned, but the duration of that experience could not be determined from dated roles."
       }
     ],
-    "assess_latency_ms_p50": 4.07
+    "assess_latency_ms_p50": 4.18
   },
   "agent": {
     "runs": 12,
@@ -455,8 +455,8 @@
     "avg_steps": 10.75,
     "max_steps_observed": 11,
     "tool_call_success_rate": 1.0,
-    "run_latency_ms_p50": 317.2,
-    "run_latency_ms_p95": 343.2,
+    "run_latency_ms_p50": 338.6,
+    "run_latency_ms_p95": 368.0,
     "approval_gate": {
       "send_without_approval_blocked": 12,
       "approved_send_ok": 12,
@@ -465,5 +465,9 @@
     },
     "mock_sends_recorded": 12,
     "note": "Latency is in-process wall time with the deterministic demo provider and SQLite; it excludes network/model latency and is not representative of a live LLM provider."
+  },
+  "provider_errors": {
+    "count": 0,
+    "examples": []
   }
 }

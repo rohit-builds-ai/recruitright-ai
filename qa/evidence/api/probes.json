@@ -1,0 +1,244 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "generated_at": "2026-12-17 15:23:42",
+  "results": [
+    {
+      "id": "P01",
+      "area": "ops",
+      "expected": "health returns 200",
+      "actual": "200",
+      "status": "PASS"
+    },
+    {
+      "id": "P02",
+      "area": "ops",
+      "expected": "readiness returns 200 (DB reachable)",
+      "actual": "200",
+      "status": "PASS"
+    },
+    {
+      "id": "P03",
+      "area": "8.2/api",
+      "expected": "invalid role rejected with 422",
+      "actual": "422",
+      "status": "PASS"
+    },
+    {
+      "id": "P04",
+      "area": "api",
+      "expected": "malformed JSON rejected with 4xx, not 500",
+      "actual": "422",
+      "status": "PASS"
+    },
+    {
+      "id": "P05",
+      "area": "8.2",
+      "expected": "criteria extracted with must and nice separated",
+      "actual": "3 criteria, kinds=['must', 'nice']",
+      "status": "PASS"
+    },
+    {
+      "id": "P06",
+      "area": "api",
+      "expected": "unknown id -> 404 (roles)",
+      "actual": "404",
+      "status": "PASS"
+    },
+    {
+      "id": "P06",
+      "area": "api",
+      "expected": "unknown id -> 404 (candidates)",
+      "actual": "404",
+      "status": "PASS"
+    },
+    {
+      "id": "P06",
+      "area": "api",
+      "expected": "unknown id -> 404 (drafts)",
+      "actual": "404",
+      "status": "PASS"
+    },
+    {
+      "id": "P07",
+      "area": "security",
+      "expected": "injection-like filter value rejected by enum validation",
+      "actual": "422",
+      "status": "PASS"
+    },
+    {
+      "id": "P08",
+      "area": "8.1",
+      "expected": "empty file rejected",
+      "actual": "HTTP 201, ok=False, code=empty_file",
+      "status": "PASS"
+    },
+    {
+      "id": "P09",
+      "area": "8.1",
+      "expected": "corrupted PDF rejected",
+      "actual": "HTTP 201, ok=False, code=corrupt",
+      "status": "PASS"
+    },
+    {
+      "id": "P10",
+      "area": "8.1",
+      "expected": "image-only PDF (no text layer) rejected with a clear code",
+      "actual": "HTTP 201, ok=False, code=no_text",
+      "status": "PASS"
+    },
+    {
+      "id": "P11",
+      "area": "8.1",
+      "expected": "unsupported type (.exe) rejected",
+      "actual": "HTTP 201, ok=False, code=unsupported_type",
+      "status": "PASS"
+    },
+    {
+      "id": "P12",
+      "area": "8.1",
+      "expected": "PDF bytes disguised as .docx rejected",
+      "actual": "HTTP 201, ok=False, code=content_mismatch",
+      "status": "PASS"
+    },
+    {
+      "id": "P13",
+      "area": "8.1",
+      "expected": "file over 10 MB rejected",
+      "actual": "HTTP 201, ok=False, code=too_large",
+      "status": "PASS"
+    },
+    {
+      "id": "P14",
+      "area": "8.1",
+      "expected": "path-traversal filename handled safely",
+      "actual": "HTTP 201, ok=True, code=None",
+      "status": "PASS"
+    },
+    {
+      "id": "P14b",
+      "area": "security",
+      "expected": "stored filename has no path components",
+      "actual": "passwd.pdf",
+      "status": "PASS"
+    },
+    {
+      "id": "P15",
+      "area": "8.1",
+      "expected": "valid synthetic PDF accepted",
+      "actual": "HTTP 201, ok=True, code=None",
+      "status": "PASS"
+    },
+    {
+      "id": "P16",
+      "area": "8.5",
+      "expected": "agent run completes",
+      "actual": "completed",
+      "status": "PASS"
+    },
+    {
+      "id": "P17",
+      "area": "8.3",
+      "expected": "same input + demo config -> identical evidence on re-run",
+      "actual": "3 vs 3 evidence rows",
+      "status": "PASS"
+    },
+    {
+      "id": "P18",
+      "area": "8.5/9.3",
+      "expected": "run trace contains no resume text or email",
+      "actual": "leaked=[]",
+      "status": "PASS"
+    },
+    {
+      "id": "P19",
+      "area": "8.3",
+      "expected": "candidate data has no protected-characteristic fields",
+      "actual": "found=[]",
+      "status": "PASS"
+    },
+    {
+      "id": "P20",
+      "area": "8.6",
+      "expected": "no hire/reject decision field or automatic stage change",
+      "actual": "stage=new",
+      "status": "PASS"
+    },
+    {
+      "id": "P21",
+      "area": "8.6",
+      "expected": "send without approval blocked (409)",
+      "actual": "409",
+      "status": "PASS"
+    },
+    {
+      "id": "P22",
+      "area": "8.6",
+      "expected": "approval with a stale/incorrect content hash refused",
+      "actual": "409",
+      "status": "PASS"
+    },
+    {
+      "id": "P23",
+      "area": "8.6",
+      "expected": "approval with the exact content hash accepted",
+      "actual": "200 approved",
+      "status": "PASS"
+    },
+    {
+      "id": "P24",
+      "area": "8.6",
+      "expected": "editing after approval returns it to draft",
+      "actual": "200 draft",
+      "status": "PASS"
+    },
+    {
+      "id": "P25",
+      "area": "8.6",
+      "expected": "send after edit (approval revoked) blocked",
+      "actual": "409",
+      "status": "PASS"
+    },
+    {
+      "id": "P26",
+      "area": "8.6",
+      "expected": "approved send succeeds; duplicate send does not send twice",
+      "actual": "200/200 receipts mock-9a404dd30143/mock-9a404dd30143",
+      "status": "PASS"
+    },
+    {
+      "id": "P27",
+      "area": "8.6",
+      "expected": "approval and send are in the audit log with actor",
+      "actual": "actions=['draft.approved', 'draft.edited', 'email.sent_mock']",
+      "status": "PASS"
+    },
+    {
+      "id": "P28",
+      "area": "9.1",
+      "expected": "frontend sends core security headers",
+      "actual": "missing=[]",
+      "status": "PASS"
+    },
+    {
+      "id": "P29",
+      "area": "9.1",
+      "expected": "CORS does not allow an unlisted origin",
+      "actual": "ACAO=None",
+      "status": "PASS"
+    },
+    {
+      "id": "P30",
+      "area": "9.1/10.2",
+      "expected": "run endpoint is rate limited (429 within 40 rapid calls)",
+      "actual": "first 429 at call 29",
+      "status": "PASS"
+    },
+    {
+      "id": "P31",
+      "area": "9.3",
+      "expected": "backend logs contain no candidate email or resume text",
+      "actual": "217 log lines scanned, leaks=[]",
+      "status": "PASS"
+    }
+  ]
+}
