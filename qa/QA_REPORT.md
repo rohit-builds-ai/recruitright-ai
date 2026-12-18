@@ -82,7 +82,7 @@ TESTED** against real APIs.
 |---|---|---|---|
 | Lint, format, types, unit, integration and API tests, frontend build | `python scripts/dev.py check` | 102 passed, 92% coverage; ruff, mypy, ESLint and tsc clean | `qa/evidence/test-logs/check.log` |
 | E2E, accessibility, CSP, mobile | `npx playwright test` against the Docker stack | 15 passed | `qa/evidence/test-logs/e2e.log` |
-| Black-box API probes | `uv run python ../qa/probes/blackbox_probes.py --compose-logs` | 34 passed (31 passed and 3 failed before the fixes) | `qa/evidence/api/probes.json` |
+| Black-box API probes | `uv run python ../qa/probes/blackbox_probes.py --compose-logs` | 34 passed (31 passed and 3 failed in the first run, whose output was not saved; one failure was a probe mistake) | `qa/evidence/api/probes.json` |
 | Security scans | `python scripts/dev.py security` | bandit 0 issues, pip-audit no known vulnerabilities, npm audit 0 | `qa/evidence/security/security.log` |
 | Secret scan | gitleaks in CI, full history | pass (CI run 50015748129) | GitHub Actions |
 | AI evaluation (demo provider) | `uv run python ../evals/run_eval.py` | see section 13 | `qa/evidence/ai-evaluation/eval.log` |
@@ -128,7 +128,7 @@ TESTED** against real APIs.
 - CORS rejects an unlisted origin (P29)
 - the runs endpoint is rate limited (P30)
 - run traces contain no resume text or email (P18)
-- 143 lines of backend logs contain no candidate email or resume text (P31)
+- 217 lines of backend logs contain no candidate email or resume text (P31)
 - the frontend source has no `dangerouslySetInnerHTML`
 - a token is required outside demo mode (`test_token_required_outside_demo`,
   `test_non_demo_env_requires_token`)

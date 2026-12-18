@@ -16,7 +16,7 @@ Last updated: 2026-12-17
   editor; upload; candidate review with evidence quotes highlighted in the resume; profile; interview
   questions editor; email approval flow; run trace; approvals queue; activity log; settings. Loading, empty
   and error states, keyboard navigation, and mobile layout.
-- **Demo recording:** a real 51-second capture of the running app (`docs/demo/`), scripted with Playwright
+- **Demo recording:** a real 52-second capture of the running app (`docs/demo/`), scripted with Playwright
   (`frontend/capture/`) from the plan in `docs/DEMO_SCRIPT.md`.
 - **QA pass:** `qa/QA_REPORT.md` with 34 black-box probes against the Docker stack; defects QA-001 (Medium)
   and QA-002 (Low) fixed with regression tests (`qa/BUG_REPORTS.md`). Not independent; see the report.

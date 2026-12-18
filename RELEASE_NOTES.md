@@ -33,7 +33,7 @@ The approval gate held in 12 of 12 adversarial cases. Live-model results: *Not e
   *Not evaluated yet*.
 - QA pass (`qa/QA_REPORT.md`): the workflow no longer changes a candidate's stage (QA-001), and the frontend
   now sends a Content-Security-Policy header (QA-002).
-- A real 51-second demo recording is in `docs/demo/`.
+- A real 52-second demo recording is in `docs/demo/`.
 
 ### Known limitations
 - No OCR, so scanned resumes are rejected.

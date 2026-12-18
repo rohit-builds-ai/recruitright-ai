@@ -11,7 +11,7 @@ It does not score, rank or reject candidates. A human makes every hiring decisio
 > Portfolio project. All demo data is synthetic (fictional people and companies). Runs fully offline in demo
 > mode, with no API key needed.
 
-![51-second demo: criteria, evidence quotes highlighted in the resume, a prompt-injection warning, the approval gate and the run trace](docs/demo/recruitright-demo.gif)
+![52-second demo: criteria, evidence quotes highlighted in the resume, a prompt-injection warning, the approval gate and the run trace](docs/demo/recruitright-demo.gif)
 
 *Real recording of the running app (demo provider, synthetic data). [MP4 version](docs/demo/recruitright-demo.mp4).*
 

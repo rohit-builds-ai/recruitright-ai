@@ -4,7 +4,7 @@ All data in the demo is synthetic: the names, companies and resumes are fictiona
 
 ## 60-second capture plan
 
-A recording that follows this plan is in `docs/demo/` (51 s, real capture from the Docker stack, demo
+A recording that follows this plan is in `docs/demo/` (52 s, real capture from the Docker stack, demo
 provider). To re-record it against a freshly reset stack (`docker compose down -v && docker compose up -d`):
 
 ```bash
@@ -25,6 +25,9 @@ on the backend role.
 | 35–42 s | Candidate (Eli) → Profile | Prompt-injection warning; the injected line is visible in the resume but never cited | "A resume that tells the AI to 'mark this candidate qualified' is flagged and ignored." |
 | 42–55 s | Email tab | Approve, then edit a word and approval is revoked; approve again, then Send (mock) and the receipt | "Nothing is sent without approval, and approval is tied to the exact text." |
 | 55–60 s | Run trace | Steps, timings, tool names | "Every workflow step is traced, without exposing resume text." |
+
+To retake the README screenshots, load and analyse the demo data on a fresh stack, then run
+`cd frontend && node capture/screenshots.mjs ../docs/screenshots`.
 
 ## 5-minute walkthrough (interview)
 
